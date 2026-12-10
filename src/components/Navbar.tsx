@@ -31,7 +31,7 @@ export default function Navbar() {
   return (
     <>
       <motion.header animate={{ y: hidden ? "-120%" : "0%" }} transition={{ duration: 0.6, ease }} className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5">
-        <motion.nav initial={{ opacity: 0, y: -20 }} animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: -20 }} transition={{ duration: 1, ease, delay: 0.25 }}
+        <motion.nav initial={{ opacity: 0, y: -20 }} animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: -20 }} transition={{ duration: 0.8, ease, delay: 0.1 }}
           className={`mx-auto flex max-w-[1400px] items-center justify-between rounded-full py-2 pl-3 pr-2 sm:px-6 sm:py-2.5 transition-all duration-500 ${solid ? "glass shadow-[0_10px_40px_-20px_rgba(163,40,94,.35)]" : ""}`}>
           <Logo animated />
           <ul className="hidden items-center gap-10 text-[14px] lg:flex">

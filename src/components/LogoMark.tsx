@@ -45,10 +45,10 @@ export default function LogoMark({ play, height = 34, className = "" }: { play: 
     return () => { cancelAnimationFrame(raf); api.current = null; };
   }, [height, width]);
 
-  useEffect(() => { if (play) api.current?.run(1.6); }, [play]);
+  useEffect(() => { if (play) api.current?.run(2.6); }, [play]);
 
   return (
-    <canvas ref={canvas} aria-hidden onPointerEnter={(e) => { if (e.pointerType === "mouse") api.current?.run(2.2); }}
+    <canvas ref={canvas} aria-hidden onPointerEnter={(e) => { if (e.pointerType === "mouse") api.current?.run(3); }}
       className={className} style={{ width, height }} />
   );
 }

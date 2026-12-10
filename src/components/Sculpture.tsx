@@ -76,7 +76,7 @@ void main(){
 
 type Props = { petals?: number; amp?: number; seed?: number; dark?: boolean; scale?: number; className?: string; lines?: number; spin?: number };
 
-function Blob({ petals = 5, amp = 0.5, seed = 0, dark = false, scale = 1, lines = 26, spin = 0.06 }: Props) {
+function Blob({ petals = 5, amp = 0.5, seed = 0, dark = false, scale = 1, lines = 26, spin = 0.06, detail = 96 }: Props & { detail?: number }) {
   const mesh = useRef<THREE.Mesh>(null);
   const mat = useRef<THREE.ShaderMaterial>(null);
   const time = useRef(0);
@@ -104,7 +104,7 @@ function Blob({ petals = 5, amp = 0.5, seed = 0, dark = false, scale = 1, lines 
   });
   return (
     <mesh ref={mesh} scale={scale}>
-      <icosahedronGeometry args={[1, 96]} />
+      <icosahedronGeometry args={[1, detail]} />
       <shaderMaterial ref={mat} vertexShader={vertex} fragmentShader={fragment} uniforms={uniforms} />
     </mesh>
   );
@@ -114,6 +114,8 @@ function Blob({ petals = 5, amp = 0.5, seed = 0, dark = false, scale = 1, lines 
 export default function Sculpture({ className, ...p }: Props) {
   const wrap = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
+  // Phones get a lighter mesh and lower pixel density: same look, a fraction of the GPU work.
+  const [small] = useState(() => typeof window !== "undefined" && window.matchMedia("(max-width: 767px)").matches);
   useEffect(() => {
     const el = wrap.current; if (!el) return;
     const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { rootMargin: "200px" });
@@ -122,8 +124,8 @@ export default function Sculpture({ className, ...p }: Props) {
   }, []);
   return (
     <div ref={wrap} className={className}>
-      <Canvas frameloop={visible ? "always" : "never"} dpr={[1, 1.75]} camera={{ position: [0, 0, 4.2], fov: 40 }} gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}>
-        <Blob {...p} />
+      <Canvas frameloop={visible ? "always" : "never"} dpr={small ? [1, 1.5] : [1, 1.75]} camera={{ position: [0, 0, 4.2], fov: 40 }} gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}>
+        <Blob {...p} detail={small ? 56 : 96} />
       </Canvas>
     </div>
   );
