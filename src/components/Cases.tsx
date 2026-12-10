@@ -5,7 +5,7 @@ import { cases, type Case } from "@/lib/content";
 import { Arrow, ease, Rise, SplitReveal } from "./ui";
 
 /** Abstract silk-curve artwork, generated per case so every card is unique. */
-function Art({ c, i }: { c: Case; i: number }) {
+export function Art({ c, i }: { c: Case; i: number }) {
   const lines = Array.from({ length: 9 }, (_, k) => k);
   return (
     <svg viewBox="0 0 300 260" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full transition-transform duration-[1.4s] ease-premium group-hover:scale-110" aria-hidden>

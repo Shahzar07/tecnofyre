@@ -1,6 +1,7 @@
 "use client";
 import { motion } from "framer-motion";
-import { footer, nav } from "@/lib/content";
+import Link from "next/link";
+import { footer } from "@/lib/content";
 import { Logo } from "./Navbar";
 import { ease } from "./ui";
 
@@ -16,7 +17,7 @@ export default function Footer() {
           <div key={c.title}>
             <p className="text-[13px] text-muted">{c.title}</p>
             <ul className="mt-4 space-y-2 text-[15px]">
-              {c.links.map((l) => <li key={l}><a href={nav.find((n) => n.label === l)?.href ?? "#services"} className="transition-colors hover:text-wine">{l}</a></li>)}
+              {c.links.map((l) => <li key={l.label}><Link href={l.href} className="transition-colors hover:text-wine">{l.label}</Link></li>)}
             </ul>
           </div>
         ))}
@@ -27,7 +28,7 @@ export default function Footer() {
       </motion.p>
       <div className="mx-auto flex max-w-[1400px] flex-wrap justify-between gap-3 border-t border-ink/10 py-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-[12px] text-muted">
         <span>© 2026 Tecnofyre. All rights reserved.</span>
-        <a href="#top" className="hover:text-wine">Back to top ↑</a>
+        <button type="button" onClick={() => (window.__lenis ? window.__lenis.scrollTo(0) : window.scrollTo({ top: 0, behavior: "smooth" }))} className="hover:text-wine">Back to top ↑</button>
       </div>
     </footer>
   );

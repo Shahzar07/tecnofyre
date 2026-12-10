@@ -1,5 +1,6 @@
 "use client";
 import { motion, useMotionValue, useSpring, type HTMLMotionProps } from "framer-motion";
+import Link from "next/link";
 import { useRef, type ReactNode } from "react";
 import type { IconName } from "@/lib/content";
 
@@ -59,7 +60,7 @@ export function PillCta({ href, children, tone = "dark" }: { href: string; child
   const dark = tone === "dark";
   return (
     <Magnetic strength={0.25}>
-      <a href={href} className="group relative inline-flex items-center">
+      <Link href={href} className="group relative inline-flex items-center">
         <span className={`relative overflow-hidden rounded-full py-4 pl-8 pr-14 text-[15px] font-medium ${dark ? "bg-ink text-white" : "bg-white text-ink"}`}>
           <span className={`absolute inset-0 origin-left scale-x-0 rounded-full transition-transform duration-700 ease-premium group-hover:scale-x-100 ${dark ? "bg-wine" : "bg-blush"}`} />
           <span className="relative">{children}</span>
@@ -67,7 +68,7 @@ export function PillCta({ href, children, tone = "dark" }: { href: string; child
         <span className={`-ml-10 grid h-[58px] w-[58px] place-items-center rounded-full border-4 border-paper transition-transform duration-500 ease-premium group-hover:rotate-[-45deg] ${dark ? "bg-ink text-white" : "bg-white text-ink"}`}>
           <Arrow />
         </span>
-      </a>
+      </Link>
     </Magnetic>
   );
 }

@@ -1,7 +1,8 @@
 "use client";
 import { motion, useMotionTemplate, useMotionValue, useScroll, useTransform } from "framer-motion";
+import Link from "next/link";
 import { useRef } from "react";
-import { services, type Service } from "@/lib/content";
+import { services, slug, type Service } from "@/lib/content";
 import { Sculpture } from "./Scene";
 import { Arrow, ease, Icon, Magnetic, Rise, SplitReveal } from "./ui";
 
@@ -26,6 +27,7 @@ function Card({ s, i }: { s: Service; i: number }) {
         {s.tag && <span className="rounded bg-gradient-to-r from-[#ff8a3d] to-wine-2 px-1.5 py-0.5 text-[10px] font-semibold uppercase text-white">{s.tag}</span>}
       </h3>
       <p className="relative mt-2 text-[14px] leading-snug text-white/55">{s.body}</p>
+      <Link href={`/services#${slug(s.title)}`} className="absolute inset-0 z-10" aria-label={`${s.title} — details`} />
       <Arrow dir="up-right" className="absolute right-6 top-7 h-5 w-5 -translate-x-2 translate-y-2 text-blush opacity-0 transition-all duration-500 group-hover:translate-x-0 group-hover:translate-y-0 group-hover:opacity-100" />
     </motion.article>
   );
