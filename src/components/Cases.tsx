@@ -29,7 +29,7 @@ function CaseCard({ c, i, active, onEnter }: { c: Case; i: number; active: boole
   return (
     <motion.article onPointerEnter={onEnter} onFocus={onEnter} tabIndex={0} data-cursor
       initial={{ opacity: 0, y: 80 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 1.1, ease, delay: i * 0.08 }}
-      className={`group relative flex h-[420px] w-[min(300px,78vw)] shrink-0 snap-start flex-col overflow-hidden rounded-[22px] bg-white p-2.5 outline-none transition-shadow duration-700 focus-visible:ring-2 focus-visible:ring-wine ${active ? "shadow-[0_40px_80px_-40px_rgba(163,40,94,.5)]" : "shadow-[0_20px_50px_-40px_rgba(0,0,0,.4)]"}`}>
+      className={`group relative flex h-[400px] w-[min(300px,80vw)] sm:h-[420px] shrink-0 snap-start flex-col overflow-hidden rounded-[22px] bg-white p-2.5 outline-none transition-shadow duration-700 focus-visible:ring-2 focus-visible:ring-wine ${active ? "shadow-[0_40px_80px_-40px_rgba(163,40,94,.5)]" : "shadow-[0_20px_50px_-40px_rgba(0,0,0,.4)]"}`}>
       <motion.div animate={{ height: active ? 120 : 260 }} transition={{ duration: 0.8, ease }} className="relative shrink-0 overflow-hidden rounded-[16px] bg-night">
         <Art c={c} i={i} />
         <span className="absolute left-4 top-3 text-[11px] text-white/70">case</span>
@@ -58,6 +58,10 @@ export default function Cases() {
   const update = useCallback(() => {
     const t = track.current; if (!t) return;
     setEdge({ start: t.scrollLeft < 8, end: t.scrollLeft + t.clientWidth > t.scrollWidth - 8 });
+    if (!window.matchMedia("(hover: hover)").matches) {
+      const w = (t.firstElementChild as HTMLElement)?.offsetWidth ?? 300;
+      setActive(Math.max(0, Math.min(cases.length - 1, Math.round(t.scrollLeft / (w + 20)))));
+    }
   }, []);
   useEffect(() => { update(); }, [update]);
   const go = (d: number) => {
@@ -67,17 +71,17 @@ export default function Cases() {
     setActive((a) => Math.max(0, Math.min(cases.length - 1, a + d)));
   };
   return (
-    <section id="work" className="relative py-28 sm:py-36" onKeyDown={(e) => { if (e.key === "ArrowRight") go(1); if (e.key === "ArrowLeft") go(-1); }}>
+    <section id="work" className="relative py-20 sm:py-36" onKeyDown={(e) => { if (e.key === "ArrowRight") go(1); if (e.key === "ArrowLeft") go(-1); }}>
       <div className="mx-auto max-w-[1400px] px-5 sm:px-10">
         <div className="lg:pl-[22%]">
-          <h2 className="h-display text-[clamp(38px,4.6vw,68px)]">
+          <h2 className="h-display text-[clamp(36px,4.6vw,68px)]">
             <SplitReveal text="A glimpse of the" />
             <span className="block"><SplitReveal className="!inline-block text-wine" text="results" delay={0.1} /> <SplitReveal className="!inline-block" text="we deliver" delay={0.2} /></span>
           </h2>
           <Rise delay={0.3}><p className="mt-4 text-[14px] text-muted"><a href="#contact" className="text-wine underline-offset-4 hover:underline">Free consultation</a> on your next website, app or growth campaign</p></Rise>
         </div>
       </div>
-      <div ref={track} onScroll={update} className="no-scrollbar mt-16 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-px-5 px-5 pb-10 sm:scroll-px-10 sm:px-10 xl:px-[max(40px,calc((100vw-1400px)/2+40px))]">
+      <div ref={track} onScroll={update} className="no-scrollbar mt-10 flex sm:mt-16 snap-x snap-mandatory gap-5 overflow-x-auto scroll-px-5 px-5 pb-10 sm:scroll-px-10 sm:px-10 xl:px-[max(40px,calc((100vw-1400px)/2+40px))]">
         {cases.map((c, i) => <CaseCard key={c.no} c={c} i={i} active={active === i} onEnter={() => setActive(i)} />)}
         <div className="w-px shrink-0" />
       </div>

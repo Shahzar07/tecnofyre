@@ -31,7 +31,7 @@ export default function Navbar() {
     <>
       <motion.header animate={{ y: hidden ? "-120%" : "0%" }} transition={{ duration: 0.6, ease }} className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5">
         <motion.nav initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, ease, delay: 1.9 }}
-          className={`mx-auto flex max-w-[1400px] items-center justify-between rounded-full px-4 py-2.5 transition-all duration-500 sm:px-6 ${solid ? "glass shadow-[0_10px_40px_-20px_rgba(163,40,94,.35)]" : ""}`}>
+          className={`mx-auto flex max-w-[1400px] items-center justify-between rounded-full py-2 pl-3 pr-2 sm:px-6 sm:py-2.5 transition-all duration-500 ${solid ? "glass shadow-[0_10px_40px_-20px_rgba(163,40,94,.35)]" : ""}`}>
           <Logo />
           <ul className="hidden items-center gap-10 text-[14px] lg:flex">
             {nav.map((l) => (
@@ -59,12 +59,15 @@ export default function Navbar() {
       </motion.header>
       <AnimatePresence>
         {open && (
-          <motion.div className="fixed inset-0 z-40 flex flex-col justify-end bg-night px-6 pb-12 text-white lg:hidden" initial={{ clipPath: "circle(0% at 92% 5%)" }} animate={{ clipPath: "circle(150% at 92% 5%)" }} exit={{ clipPath: "circle(0% at 92% 5%)" }} transition={{ duration: 0.9, ease }}>
+          <motion.div className="fixed inset-0 z-40 flex flex-col justify-end bg-night px-6 pb-[max(3rem,env(safe-area-inset-bottom))] text-white lg:hidden" initial={{ clipPath: "circle(0% at 92% 5%)" }} animate={{ clipPath: "circle(150% at 92% 5%)" }} exit={{ clipPath: "circle(0% at 92% 5%)" }} transition={{ duration: 0.9, ease }}>
             {nav.map((l, i) => (
               <motion.a key={l.href} href={l.href} onClick={() => setOpen(false)} className="border-b border-white/10 py-4 text-4xl tracking-tight" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 + i * 0.06, ease, duration: 0.8 }}>
                 {l.label}
               </motion.a>
             ))}
+            <motion.a href="#contact" onClick={() => setOpen(false)} className="mt-8 inline-flex items-center justify-center rounded-full bg-blush py-4 text-[16px] font-medium text-ink" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.55, ease, duration: 0.8 }}>
+              Let&apos;s talk
+            </motion.a>
           </motion.div>
         )}
       </AnimatePresence>

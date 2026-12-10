@@ -6,9 +6,9 @@ import { ease } from "./ui";
 
 export default function Footer() {
   return (
-    <footer className="relative overflow-hidden px-5 pt-20 sm:px-10">
-      <div className="mx-auto grid max-w-[1400px] gap-12 md:grid-cols-[1.5fr_1fr_1fr]">
-        <div>
+    <footer className="relative overflow-hidden px-5 pt-16 sm:px-10 sm:pt-20">
+      <div className="mx-auto grid max-w-[1400px] grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-[1.5fr_1fr_1fr] md:gap-12">
+        <div className="col-span-2 md:col-span-1">
           <Logo />
           <p className="mt-5 max-w-[340px] text-[15px] leading-snug text-muted">{footer.blurb}</p>
         </div>
@@ -25,7 +25,7 @@ export default function Footer() {
         className="mt-16 select-none bg-gradient-to-b from-wine/90 to-blush/20 bg-clip-text text-center text-[clamp(72px,19vw,300px)] font-medium leading-[0.8] tracking-[-0.06em] text-transparent">
         Tecnofyre
       </motion.p>
-      <div className="mx-auto flex max-w-[1400px] flex-wrap justify-between gap-3 border-t border-ink/10 py-6 text-[12px] text-muted">
+      <div className="mx-auto flex max-w-[1400px] flex-wrap justify-between gap-3 border-t border-ink/10 py-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-[12px] text-muted">
         <span>© 2026 Tecnofyre. All rights reserved.</span>
         <a href="#top" className="hover:text-wine">Back to top ↑</a>
       </div>

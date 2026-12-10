@@ -32,23 +32,23 @@ export default function Process() {
   }, { scope: root });
 
   return (
-    <section id="process" ref={root} className="relative flex min-h-[100svh] items-center overflow-hidden bg-white py-24">
+    <section id="process" ref={root} className="relative flex items-center overflow-hidden bg-white py-20 lg:min-h-[100svh] lg:py-24">
       <div className="p-glow pointer-events-none absolute -top-40 right-[10%] h-[380px] w-[380px] rounded-full bg-blush/60 blur-[120px]" />
       <div className="mx-auto grid w-full max-w-[1400px] gap-14 px-5 sm:px-10 lg:grid-cols-[1fr_1.3fr]">
         <div>
-          <h2 className="h-display text-[clamp(38px,4.6vw,68px)]">
+          <h2 className="h-display text-[clamp(36px,4.6vw,68px)]">
             <SplitReveal text="How we turn ideas" />
             <SplitReveal className="text-wine" text="into growth" delay={0.15} />
           </h2>
           <p className="mt-6 max-w-[380px] text-[16px] leading-snug text-muted">A transparent, four-stage process with weekly demos — you always know what&apos;s shipping and why.</p>
         </div>
-        <div className="relative pl-10">
+        <div className="relative pl-8 sm:pl-10">
           <span className="absolute left-0 top-2 h-[calc(100%-16px)] w-px bg-ink/10" />
           <span className="p-rail absolute left-0 top-2 h-[calc(100%-16px)] w-px origin-top scale-y-0 bg-gradient-to-b from-[#ff8a3d] to-wine max-lg:scale-y-100" />
-          <ol className="space-y-12">
+          <ol className="space-y-9 sm:space-y-12">
             {process.map((p) => (
               <li key={p.step} className="p-step relative">
-                <span className="absolute -left-[45px] top-3 h-2.5 w-2.5 rounded-full border-2 border-white bg-wine shadow-[0_0_0_4px_rgba(163,40,94,.15)]" />
+                <span className="absolute -left-[37px] top-3 sm:-left-[45px] h-2.5 w-2.5 rounded-full border-2 border-white bg-wine shadow-[0_0_0_4px_rgba(163,40,94,.15)]" />
                 <h3 className="text-[clamp(30px,3.4vw,48px)] tracking-tight">{p.step}</h3>
                 <p className="p-body mt-2 max-w-[460px] text-[16px] leading-snug text-muted">{p.body}</p>
               </li>

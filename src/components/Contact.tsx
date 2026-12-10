@@ -24,10 +24,10 @@ export default function Contact() {
     <section id="contact" className="px-3 pb-3 sm:px-5 sm:pb-5">
       <motion.div style={{ background: bg }} onPointerMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); mx.set(((e.clientX - r.left) / r.width) * 100); my.set(((e.clientY - r.top) / r.height) * 100); }}
         initial={{ opacity: 0, y: 80, scale: 0.97 }} whileInView={{ opacity: 1, y: 0, scale: 1 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 1.2, ease }}
-        className="grain relative overflow-hidden rounded-[32px] px-6 py-20 text-white sm:px-14 sm:py-28">
-        <div className="mx-auto grid max-w-[1300px] gap-16 lg:grid-cols-2">
+        className="grain relative overflow-hidden rounded-[24px] px-5 py-16 text-white sm:rounded-[32px] sm:px-14 sm:py-28">
+        <div className="mx-auto grid max-w-[1300px] gap-12 sm:gap-16 lg:grid-cols-2">
           <div>
-            <h2 className="h-display text-[clamp(42px,5.6vw,84px)]">
+            <h2 className="h-display text-[clamp(38px,5.6vw,84px)]">
               <SplitReveal text="Have an idea?" />
               <SplitReveal wordClass="bg-gradient-to-r from-[#ff9a5a] to-blush bg-clip-text text-transparent" text="Let’s set it on fyre." delay={0.15} />
             </h2>
