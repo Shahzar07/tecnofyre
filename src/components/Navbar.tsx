@@ -3,21 +3,22 @@ import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-
 import Image from "next/image";
 import { useState } from "react";
 import { nav } from "@/lib/content";
+import { useIntroReady } from "@/lib/intro";
+import LogoMark from "./LogoMark";
 import { ease, Magnetic } from "./ui";
 
-export function Logo({ light = false }: { light?: boolean }) {
+export function Logo({ light = false, animated = false }: { light?: boolean; animated?: boolean }) {
+  const ready = useIntroReady();
   return (
-    <a href="#top" className="flex items-center gap-2.5" aria-label="Tecnofyre home">
-      <Image src="/logo.svg" alt="" width={34} height={30} priority unoptimized />
-      <span className="leading-none">
-        <span className={`block text-[19px] font-semibold tracking-[-0.03em] ${light ? "text-white" : "text-ink"}`}>Tecnofyre</span>
-        <span className={`block text-[8.5px] uppercase tracking-[0.18em] ${light ? "text-white/50" : "text-muted"}`}>Tech studio</span>
-      </span>
+    <a href="#top" className="flex items-center gap-2" aria-label="Tecnofyre home">
+      {animated ? <LogoMark play={ready} height={36} className="-my-1" /> : <Image src="/logo.svg" alt="" width={34} height={30} priority unoptimized />}
+      <span className={`text-[19px] font-semibold leading-none tracking-[-0.03em] sm:text-[20px] ${light ? "text-white" : "text-ink"}`}>Tecnofyre</span>
     </a>
   );
 }
 
 export default function Navbar() {
+  const ready = useIntroReady();
   const { scrollY } = useScroll();
   const [hidden, setHidden] = useState(false);
   const [solid, setSolid] = useState(false);
@@ -30,9 +31,9 @@ export default function Navbar() {
   return (
     <>
       <motion.header animate={{ y: hidden ? "-120%" : "0%" }} transition={{ duration: 0.6, ease }} className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5">
-        <motion.nav initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, ease, delay: 1.9 }}
+        <motion.nav initial={{ opacity: 0, y: -20 }} animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: -20 }} transition={{ duration: 1, ease, delay: 0.25 }}
           className={`mx-auto flex max-w-[1400px] items-center justify-between rounded-full py-2 pl-3 pr-2 sm:px-6 sm:py-2.5 transition-all duration-500 ${solid ? "glass shadow-[0_10px_40px_-20px_rgba(163,40,94,.35)]" : ""}`}>
-          <Logo />
+          <Logo animated />
           <ul className="hidden items-center gap-10 text-[14px] lg:flex">
             {nav.map((l) => (
               <li key={l.href}>
