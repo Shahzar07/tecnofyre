@@ -8,7 +8,7 @@ import { ease, Magnetic } from "./ui";
 export function Logo({ light = false }: { light?: boolean }) {
   return (
     <a href="#top" className="flex items-center gap-2.5" aria-label="Tecnofyre home">
-      <Image src="/logo.png" alt="" width={34} height={30} priority />
+      <Image src="/logo.svg" alt="" width={34} height={30} priority unoptimized />
       <span className="leading-none">
         <span className={`block text-[19px] font-semibold tracking-[-0.03em] ${light ? "text-white" : "text-ink"}`}>Tecnofyre</span>
         <span className={`block text-[8.5px] uppercase tracking-[0.18em] ${light ? "text-white/50" : "text-muted"}`}>Tech studio</span>

@@ -27,7 +27,7 @@ export default function Preloader() {
         <motion.div className="fixed inset-0 z-[90] grid place-items-center bg-paper" exit={{ clipPath: "inset(0 0 100% 0)" }} initial={{ clipPath: "inset(0 0 0% 0)" }} transition={{ duration: 1, ease: [0.76, 0, 0.24, 1] }}>
           <div className="flex flex-col items-center gap-6">
             <motion.div initial={{ scale: 0.6, opacity: 0, rotate: -12 }} animate={{ scale: 1, opacity: 1, rotate: 0 }} transition={{ duration: 1, ease }}>
-              <Image src="/logo.png" alt="Tecnofyre" width={96} height={86} priority />
+              <Image src="/logo.svg" alt="Tecnofyre" width={96} height={85} priority unoptimized />
             </motion.div>
             <div className="h-px w-40 overflow-hidden bg-ink/10">
               <div className="h-full bg-gradient-to-r from-[#ff8a3d] to-wine" style={{ width: `${n}%` }} />

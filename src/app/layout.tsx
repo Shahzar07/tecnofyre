@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   title: "Tecnofyre — Technology partner that builds products that scale",
   description:
     "Tecnofyre designs, builds and grows websites, mobile apps, software and digital marketing that turn visitors into customers.",
-  icons: { icon: "/logo.png" },
+  icons: { icon: "/logo.svg" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
