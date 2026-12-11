@@ -1,12 +1,14 @@
 "use client";
 import { motion } from "framer-motion";
-import { useIntroReady } from "@/lib/intro";
+import { useEffect } from "react";
+import { markIntroReady, useIntroReady } from "@/lib/intro";
 import GradientField from "./GradientField";
 import { ease } from "./ui";
 
 /** Header for inner pages: same silk gradient and type as the home hero, shorter. */
 export default function PageHero({ light, strong, intro }: { light: string; strong: string; intro: string }) {
   const ready = useIntroReady();
+  useEffect(() => { markIntroReady(); }, []);   // inner pages open straight away; only the homepage has a loader
   const words = [...light.split(" ").map((w) => ({ w, s: false })), ...strong.split(" ").map((w) => ({ w, s: true }))];
   return (
     <section className="relative isolate overflow-hidden bg-paper">

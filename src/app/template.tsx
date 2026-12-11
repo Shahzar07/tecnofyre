@@ -1,12 +1,16 @@
 "use client";
 import { motion } from "framer-motion";
-import type { ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 
-/** Re-mounts on every navigation: pages rise in softly instead of snapping.
- *  Only opacity + translate (cleared to `none` at rest), so pinned/fixed children keep working. */
+// The first page load paints immediately (the homepage has its own loader); later navigations rise in softly.
+let firstLoad = true;
+
+/** Only opacity + translate (cleared to `none` at rest), so pinned/fixed children keep working. */
 export default function Template({ children }: { children: ReactNode }) {
+  const animate = !firstLoad;
+  useEffect(() => { firstLoad = false; }, []);
   return (
-    <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}>
+    <motion.div initial={animate ? { opacity: 0, y: 24 } : false} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}>
       {children}
     </motion.div>
   );

@@ -27,6 +27,8 @@ export default function Cursor() {
       const el = e.target as HTMLElement;
       text = !!el.closest("input,textarea,select,[contenteditable=true]");
       hover = !text && !!el.closest("a,button,[data-cursor],[role=button],label");
+      // over the dot hero the WebGL light is the cursor; the T steps aside except on links
+      if (el.closest("[data-cursor-hide]") && !el.closest("a,button")) text = true;
       if (!shown) { tx = x; ty = y; shown = true; root.current?.classList.remove("opacity-0"); }
     };
     const leave = () => { shown = false; root.current?.classList.add("opacity-0"); };
