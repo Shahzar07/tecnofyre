@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import { ease } from "./ui";
 
 type W = { t: string; serif?: boolean };
-// Bold sans for the plain words, italic serif in a moving fire gradient for the accents.
+// Heavy soft display for the plain words, light wonky italic in a moving fire gradient for the accents.
 const LEFT: W[][] = [[{ t: "Ideas" }], [{ t: "on", serif: true }, { t: "fyre,", serif: true }]];
 const RIGHT: W[][] = [[{ t: "products", serif: true }], [{ t: "that" }, { t: "scale." }]];
 
@@ -12,7 +12,7 @@ function Word({ w, i, on }: { w: W; i: number; on: boolean }) {
   return (
     <span className="inline-block overflow-hidden pb-[0.14em] pr-[0.06em] align-bottom -mb-[0.14em]">
       <motion.span
-        className={`inline-block ${w.serif ? "text-fire font-serif font-normal italic tracking-[-0.02em]" : "font-semibold tracking-[-0.05em]"}`}
+        className={`inline-block ${w.serif ? "text-fire display-soft" : "display-strong"}`}
         initial={{ y: "112%", rotate: 7, opacity: 0 }}
         animate={on ? { y: "0%", rotate: 0, opacity: 1 } : {}}
         transition={{ duration: 1.15, ease, delay: 0.05 + i * 0.09 }}>
