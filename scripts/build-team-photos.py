@@ -9,7 +9,7 @@ os.makedirs(OUT, exist_ok=True)
 P = [
  ("Muhammad Hayan.jpeg", "muhammad-hayan", .50, .165, .36),
  ("Hamid Raza.jpeg", "hamid-raza", .40, .03, .27),
- ("Muhammad Shahzar Asim.png", "muhammad-shahzar-asim", .47, .14, .30),
+ ("Muhammad Shahzar Asim.webp", "muhammad-shahzar-asim", .495, .105, .34),
  ("Hasan Siddiqui.jpeg", "hasan-siddiqui", .50, .03, .45),
  ("Anas Zaman Qureshi.jpeg", "anas-zaman-qureshi", .50, .12, .32),
  ("Shiekh Rafay.jpeg", "sheikh-rafay", .55, .12, .28),
