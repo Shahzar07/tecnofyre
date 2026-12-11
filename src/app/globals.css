@@ -13,6 +13,7 @@
   --color-muted: #77707a;
   --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-serif: var(--font-instrument), Georgia, "Times New Roman", serif;
   --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -64,3 +65,13 @@ body {
 .hero-in.is-in { opacity: 1; translate: 0 -50%; }
 @media (max-width: 700px) { .hero-in { translate: 0 10px; } .hero-in.is-in { translate: 0 0; } }
 @media (prefers-reduced-motion: reduce) { .hero-in { transition: none; } }
+
+/* italic accent words: a slow orange → pink → ember gradient that keeps moving */
+.text-fire {
+  background: linear-gradient(100deg, #ff7a1f 0%, #f4489a 35%, #ff4a1c 65%, #ff7a1f 100%);
+  background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: fire-shift 7s linear infinite; padding-right: .04em;
+}
+.text-fire-solid { color: #f4489a; }
+@keyframes fire-shift { to { background-position: -220% 0; } }
+@media (prefers-reduced-motion: reduce) { .text-fire { animation: none; } }

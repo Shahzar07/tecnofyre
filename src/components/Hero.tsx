@@ -3,6 +3,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { hero } from "@/lib/content";
+import HeroType from "./HeroType";
 import { PillCta } from "./ui";
 import { markIntroReady, useIntroReady } from "@/lib/intro";
 
@@ -155,7 +156,7 @@ export default function Hero() {
       const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return;
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
-      const dist = Math.max(2.35 / tan15, 1.7 / (tan15 * camera.aspect));
+      const dist = Math.max((camera.aspect > 1 ? 2.75 : 2.35) / tan15, 1.7 / (tan15 * camera.aspect));
       target.set(0, w < h ? -0.12 : -0.3, 0);                                  // lift the mark to leave room for the button
       camera.position.set(0, target.y, dist); camera.lookAt(target); camera.updateProjectionMatrix();
       // place the call to action just under the mark, on any screen
@@ -315,13 +316,7 @@ export default function Hero() {
         </span>
       </div>
 
-      {/* big black words either side of the mark (stacked above it on phones) */}
-      <h1 className={`hero-in absolute left-[clamp(20px,4vw,64px)] top-[44%] m-0 max-w-[36vw] text-[clamp(30px,3.6vw,64px)] font-medium leading-[1.02] tracking-[-0.04em] text-ink max-[700px]:inset-x-5 max-[700px]:top-[92px] max-[700px]:max-w-none max-[700px]:text-center max-[700px]:text-[34px] ${ready ? "is-in" : ""}`}>
-        {hero.headline.light}
-      </h1>
-      <p className={`hero-in absolute right-[clamp(20px,4vw,64px)] top-[44%] m-0 max-w-[27vw] text-right text-[clamp(30px,3.6vw,64px)] font-light leading-[1.02] tracking-[-0.04em] text-ink [transition-delay:.12s] max-[700px]:inset-x-5 max-[700px]:top-[132px] max-[700px]:max-w-none max-[700px]:text-center max-[700px]:text-[34px] ${ready ? "is-in" : ""}`}>
-        {hero.headline.strong}
-      </p>
+      <HeroType on={ready} />
 
       {/* call to action right under the dotted mark */}
       <div className={`absolute left-1/2 top-[var(--cta-top,80%)] z-[7] flex w-max -translate-x-1/2 flex-col items-center gap-3 whitespace-nowrap transition-[opacity,translate] delay-300 duration-[900ms] ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none ${phase === "ready" ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0"}`}>
