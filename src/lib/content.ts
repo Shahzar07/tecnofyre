@@ -53,12 +53,13 @@ export const process = [
 
 export const stack = ["Next.js", "React", "Flutter", "Node.js", "Laravel", "Shopify", "WordPress", "AWS", "Figma", "Google Ads", "Meta Ads", "OpenAI"];
 
-export const testimonials = [
-  { quote: "In four months Tecnofyre rebuilt our store and doubled our online sales. Finally, a tech team that talks business.", name: "Founder", role: "D2C fashion brand" },
-  { quote: "They understood our product fast and shipped an app our users actually love. Weekly demos kept us in control.", name: "CEO", role: "Fitness startup" },
-  { quote: "The new dashboard replaced three spreadsheets and hours of manual work every day. The team feels like ours.", name: "Operations Head", role: "Logistics company" },
-  { quote: "Clear plan, transparent reporting and leads that convert. Every decision is backed by data.", name: "Marketing Director", role: "Real estate group" },
-  { quote: "From branding to booking system, everything just works — and patients notice the difference.", name: "Managing Partner", role: "Healthcare clinic" },
+// Commitments shown in the "What you can count on" section (in place of reviews until real client reviews are added).
+export const promises = [
+  { title: "A live demo every week", body: "No black boxes. Every week you see real progress, click through it and steer what comes next." },
+  { title: "Honest estimates, up front", body: "A clear plan, timeline and price before work starts, broken down by phase. No surprise invoices." },
+  { title: "One team, start to finish", body: "Strategy, design, code and growth under one roof, so nothing gets lost between agencies." },
+  { title: "Numbers you can see", body: "Reporting tied to what matters: leads, sales and hours saved, shared openly every month." },
+  { title: "We stay after launch", body: "Updates, improvements and growth support, so what we build keeps getting better." },
 ];
 
 export const footer = {

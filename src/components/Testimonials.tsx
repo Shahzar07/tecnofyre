@@ -1,7 +1,7 @@
 "use client";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
-import { testimonials } from "@/lib/content";
+import { promises } from "@/lib/content";
 import { Sculpture } from "./Scene";
 import { SplitReveal } from "./ui";
 
@@ -25,24 +25,21 @@ export default function Testimonials() {
       </motion.div>
       <div className="relative mx-auto max-w-[1400px] px-5 sm:px-10">
         <h2 className="h-display text-[clamp(36px,4.6vw,68px)]">
-          <span className="block"><SplitReveal className="!inline-block" text="Don’t take" /> <SplitReveal className="!inline-block text-wine" text="our word" delay={0.08} /></span>
-          <span className="block"><SplitReveal className="!inline-block" text="for it." delay={0.16} /></span>
+          <span className="block"><SplitReveal className="!inline-block" text="What you" /> <SplitReveal className="!inline-block text-wine" text="can count" delay={0.08} /></span>
+          <span className="block"><SplitReveal className="!inline-block" text="on." delay={0.16} /></span>
         </h2>
       </div>
       <motion.div style={drift ? { x: rowX } : undefined} className={`relative mt-16 flex gap-4 px-5 sm:mt-40 sm:gap-5 sm:px-10 ${drift ? "" : "no-scrollbar snap-x snap-mandatory overflow-x-auto scroll-px-5 pb-6 sm:scroll-px-10"}`}>
-        {testimonials.map((t, i) => (
-          <motion.figure key={i} initial={{ opacity: 0, y: 60 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1], delay: i * 0.08 }}
+        {promises.map((t, i) => (
+          <motion.article key={t.title} initial={{ opacity: 0, y: 60 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1], delay: i * 0.08 }}
             whileHover={{ y: -10 }} className="glass flex min-h-[280px] w-[min(300px,82vw)] shrink-0 snap-start flex-col rounded-[22px] p-6 sm:min-h-[300px] sm:p-7 shadow-[0_30px_60px_-40px_rgba(163,40,94,.45)]">
-            <span className="text-3xl leading-none text-wine">&ldquo;</span>
-            <blockquote className="mt-3 text-[18px] leading-snug tracking-tight">{t.quote}</blockquote>
-            <figcaption className="mt-auto border-l border-wine pl-3 pt-1">
-              <p className="text-[13px] font-medium">{t.name}</p>
-              <p className="text-[11.5px] text-muted">{t.role}</p>
-            </figcaption>
-          </motion.figure>
+            <svg viewBox="0 0 24 24" className="h-7 w-7 text-wine" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M20 6 9 17l-5-5" /></svg>
+            <h3 className="mt-5 text-[24px]">{t.title}</h3>
+            <p className="mt-3 text-[16px] leading-snug text-ink/75">{t.body}</p>
+            <p className="mt-auto border-l border-wine pl-3 pt-1 text-[12px] font-medium text-ink/60">The Tecnofyre promise</p>
+          </motion.article>
         ))}
       </motion.div>
-      <p className="relative mt-10 text-center text-[11px] text-muted/70">Sample reviews — replace with real client testimonials.</p>
     </section>
   );
 }
