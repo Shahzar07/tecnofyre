@@ -24,7 +24,7 @@ export default function AboutStory() {
       </section>
       <section className="relative overflow-hidden py-20 text-white sm:py-28" style={{ background: "radial-gradient(70% 60% at 100% 0%,#5a1f3e 0%,transparent 60%),radial-gradient(50% 50% at 0% 100%,#2a1020 0%,transparent 70%),#0d090b" }}>
         <div className="mx-auto max-w-[1400px] px-5 sm:px-10">
-          <h2 className="h-display text-[clamp(36px,4.6vw,68px)]"><span className="font-light">What we</span> <span className="font-medium">stand for</span></h2>
+          <h2 className="h-display text-[clamp(36px,4.6vw,68px)]"><span className="font-light">The rules</span> <span className="font-medium">we work by.</span></h2>
           <div className="mt-12 grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
             {about.values.map((v, i) => (
               <motion.div key={v.title} className="rounded-[20px] border border-white/[.06] bg-[#1c1619]/90 p-6"

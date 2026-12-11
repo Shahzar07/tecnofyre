@@ -8,7 +8,7 @@ import Contact from "@/components/Contact";
 export default function AboutPage() {
   return (
     <main>
-      <PageHero light="A studio built" strong="around your growth." intro="Designers, engineers and marketers working as one senior team — from first workshop to launch, and long after." />
+      <PageHero light="Small team." strong="Big fyre." intro="Designers, engineers and growth marketers working as one crew, from first sketch to scale." />
       <AboutStory />
       <Marquee />
       <Process />
@@ -17,4 +17,4 @@ export default function AboutPage() {
   );
 }
 
-export const metadata: Metadata = { title: "About", description: "Tecnofyre is a full-cycle technology studio: strategy, design, development and growth under one roof." };
+export const metadata: Metadata = { title: "About", description: "Tecnofyre is one senior team that designs, builds, launches and grows digital products, and stays for the results." };

@@ -28,10 +28,10 @@ export default function Contact() {
         <div className="mx-auto grid max-w-[1300px] gap-12 sm:gap-16 lg:grid-cols-2">
           <div>
             <h2 className="h-display text-[clamp(38px,5.6vw,84px)]">
-              <SplitReveal text="Have an idea?" />
-              <SplitReveal wordClass="bg-gradient-to-r from-[#ff9a5a] to-blush bg-clip-text text-transparent" text="Let’s set it on fyre." delay={0.15} />
+              <SplitReveal text="Got a big idea?" />
+              <SplitReveal wordClass="bg-gradient-to-r from-[#ff9a5a] to-blush bg-clip-text text-transparent" text="Let’s make it unmissable." delay={0.15} />
             </h2>
-            <p className="mt-6 max-w-[380px] text-[16px] leading-snug text-white/60">Tell us about your project and get a free consultation with a clear plan, timeline and estimate.</p>
+            <p className="mt-6 max-w-[380px] text-[16px] leading-snug text-white/60">Tell us what you&apos;re building. We&apos;ll come back with a clear plan, a timeline and an honest estimate. The first call is free.</p>
             <div className="mt-10 space-y-1 text-[15px] text-white/80">
               <a href={`mailto:${contact.email}`} className="block hover:text-blush">{contact.email}</a>
               <a href={contact.site} className="block hover:text-blush">tecnofyre.com</a>
@@ -52,7 +52,7 @@ export default function Contact() {
             <textarea name="msg" rows={3} placeholder="Tell us about your project" className={`${field} resize-none`} />
             <Magnetic strength={0.2}>
               <button type="submit" className="group inline-flex items-center gap-3 rounded-full bg-blush py-4 pl-8 pr-4 text-[15px] font-medium text-ink transition-colors duration-500 hover:bg-flame">
-                Send brief <span className="grid h-9 w-9 place-items-center rounded-full bg-ink text-white transition-transform duration-500 group-hover:rotate-[-45deg]"><Arrow /></span>
+                Start my project <span className="grid h-9 w-9 place-items-center rounded-full bg-ink text-white transition-transform duration-500 group-hover:rotate-[-45deg]"><Arrow /></span>
               </button>
             </Magnetic>
           </form>

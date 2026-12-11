@@ -25,8 +25,8 @@ export default function Testimonials() {
       </motion.div>
       <div className="relative mx-auto max-w-[1400px] px-5 sm:px-10">
         <h2 className="h-display text-[clamp(36px,4.6vw,68px)]">
-          <span className="block"><SplitReveal className="!inline-block" text="What our" /> <SplitReveal className="!inline-block text-wine" text="clients" delay={0.08} /></span>
-          <span className="block"><SplitReveal className="!inline-block text-wine" text="say" delay={0.16} /> <SplitReveal className="!inline-block" text="about us" delay={0.22} /></span>
+          <span className="block"><SplitReveal className="!inline-block" text="Don’t take" /> <SplitReveal className="!inline-block text-wine" text="our word" delay={0.08} /></span>
+          <span className="block"><SplitReveal className="!inline-block" text="for it." delay={0.16} /></span>
         </h2>
       </div>
       <motion.div style={drift ? { x: rowX } : undefined} className={`relative mt-16 flex gap-4 px-5 sm:mt-40 sm:gap-5 sm:px-10 ${drift ? "" : "no-scrollbar snap-x snap-mandatory overflow-x-auto scroll-px-5 pb-6 sm:scroll-px-10"}`}>

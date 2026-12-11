@@ -31,7 +31,7 @@ export default function ServiceList() {
                 {d.stack.map((x) => <span key={x} className="rounded-full border border-ink/10 bg-white/60 px-3 py-1.5 text-[12.5px] text-ink/70">{x}</span>)}
               </div>
               <Link href="/contact" className="mt-7 inline-flex items-center gap-2 text-[14px] font-medium text-wine">
-                Discuss your project <Arrow dir="up-right" className="h-4 w-4 transition-transform duration-500 group-hover:rotate-45" />
+                Get a free plan for this <Arrow dir="up-right" className="h-4 w-4 transition-transform duration-500 group-hover:rotate-45" />
               </Link>
             </div>
           </motion.article>

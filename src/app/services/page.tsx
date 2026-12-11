@@ -8,7 +8,7 @@ import Contact from "@/components/Contact";
 export default function ServicesPage() {
   return (
     <main>
-      <PageHero light="Everything you need" strong="to launch and grow." intro="Strategy, design, engineering and marketing under one roof — so your product, site and campaigns are built by one team that talks to each other." />
+      <PageHero light="Every lever" strong="of growth." intro="Websites, apps, marketing, CRM and AI automation, built by one senior team that is obsessed with your numbers." />
       <ServiceList />
       <Marquee />
       <Process />
@@ -17,4 +17,4 @@ export default function ServicesPage() {
   );
 }
 
-export const metadata: Metadata = { title: "Services", description: "Web, mobile, design, marketing, cloud and AI — everything Tecnofyre builds, and what each engagement includes." };
+export const metadata: Metadata = { title: "Services", description: "Websites, mobile apps, UI/UX, marketing, cloud, CRM and AI automation: every lever of growth from one senior team." };

@@ -75,10 +75,10 @@ export default function Cases() {
       <div className="mx-auto max-w-[1400px] px-5 sm:px-10">
         <div className="lg:pl-[22%]">
           <h2 className="h-display text-[clamp(36px,4.6vw,68px)]">
-            <SplitReveal text="A glimpse of the" />
-            <span className="block"><SplitReveal className="!inline-block text-wine" text="results" delay={0.1} /> <SplitReveal className="!inline-block" text="we deliver" delay={0.2} /></span>
+            <SplitReveal text="Proof," />
+            <span className="block"><SplitReveal className="!inline-block" text="not" delay={0.1} /> <SplitReveal className="!inline-block text-wine" text="promises." delay={0.2} /></span>
           </h2>
-          <Rise delay={0.3}><p className="mt-4 text-[14px] text-muted"><a href="#contact" className="text-wine underline-offset-4 hover:underline">Free consultation</a> on your next website, app or growth campaign</p></Rise>
+          <Rise delay={0.3}><p className="mt-4 text-[14px] text-muted"><a href="#contact" className="text-wine underline-offset-4 hover:underline">Book a free strategy call</a> and we&apos;ll show you exactly where your growth is leaking.</p></Rise>
         </div>
       </div>
       <div ref={track} onScroll={update} className="no-scrollbar mt-10 flex sm:mt-16 snap-x snap-mandatory gap-5 overflow-x-auto scroll-px-5 px-5 pb-10 sm:scroll-px-10 sm:px-10 xl:px-[max(40px,calc((100vw-1400px)/2+40px))]">

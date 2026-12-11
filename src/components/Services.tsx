@@ -52,10 +52,10 @@ export default function Services() {
         </div>
         <div>
           <h2 className="h-display relative text-[clamp(36px,4.6vw,68px)]">
-            <SplitReveal text="Tecnofyre’s core" />
-            <SplitReveal text="areas of expertise" delay={0.15} />
+            <SplitReveal text="One team." />
+            <SplitReveal text="Every lever of growth." delay={0.15} />
           </h2>
-          <Rise delay={0.2}><p className="mt-5 max-w-[460px] pr-6 text-[15px] leading-snug text-white/60 sm:mt-6 sm:pr-0 sm:text-[16px]">From strategy and design to development, launch and growth — one team for your entire digital journey.</p></Rise>
+          <Rise delay={0.2}><p className="mt-5 max-w-[460px] pr-6 text-[15px] leading-snug text-white/60 sm:mt-6 sm:pr-0 sm:text-[16px]">Strategy, design, code, marketing and automation working as one engine, instead of five vendors who never talk to each other.</p></Rise>
           <div className="mt-10 grid gap-3 [perspective:1200px] sm:mt-16 sm:grid-cols-2 sm:gap-4 xl:grid-cols-3">
             {services.map((s, i) => <Card key={s.title} s={s} i={i} />)}
           </div>

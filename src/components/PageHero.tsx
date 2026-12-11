@@ -19,7 +19,7 @@ export default function PageHero({ light, strong, intro }: { light: string; stro
         <h1 className="h-display max-w-[16ch] text-[clamp(42px,6.6vw,104px)] leading-[0.98]" aria-label={`${light} ${strong}`}>
           {words.map(({ w, s }, i) => (
             <span key={i} aria-hidden className="inline-block overflow-hidden pb-[0.1em] align-bottom">
-              <motion.span className={`inline-block ${s ? "font-medium" : "font-light"}`} initial={{ y: "110%", rotate: 4 }} animate={ready ? { y: "0%", rotate: 0 } : {}} transition={{ duration: 1.1, ease, delay: 0.1 + i * 0.06 }}>
+              <motion.span className={`inline-block ${s ? "display-strong" : "display-soft text-fire"}`} initial={{ y: "110%", rotate: 4 }} animate={ready ? { y: "0%", rotate: 0 } : {}} transition={{ duration: 1.1, ease, delay: 0.1 + i * 0.06 }}>
                 {w}{i < words.length - 1 ? " " : ""}
               </motion.span>
             </span>

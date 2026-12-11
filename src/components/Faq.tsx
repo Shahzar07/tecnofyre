@@ -8,7 +8,7 @@ export default function Faq() {
   const [open, setOpen] = useState<number | null>(0);
   return (
     <section className="mx-auto grid max-w-[1400px] gap-10 px-5 py-20 sm:px-10 sm:py-28 lg:grid-cols-[1fr_1.6fr]">
-      <h2 className="h-display text-[clamp(36px,4.6vw,68px)]"><span className="font-light">Questions,</span> <span className="font-medium text-wine">answered</span></h2>
+      <h2 className="h-display text-[clamp(36px,4.6vw,68px)]"><span className="font-light">Before</span> <span className="font-medium text-wine">you ask.</span></h2>
       <div>
         {faqs.map((f, i) => {
           const on = open === i;

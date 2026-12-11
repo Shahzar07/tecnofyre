@@ -7,7 +7,7 @@ import Contact from "@/components/Contact";
 export default function WorkPage() {
   return (
     <main>
-      <PageHero light="Work that moves" strong="the numbers." intro="A selection of websites, apps and campaigns we've designed, built and grown — and what they changed for the businesses behind them." />
+      <PageHero light="Work that" strong="pays for itself." intro="Real products for real businesses: what we built, and what changed after launch." />
       <WorkGrid />
       <Testimonials />
       <Contact />
@@ -15,4 +15,4 @@ export default function WorkPage() {
   );
 }
 
-export const metadata: Metadata = { title: "Work", description: "Selected Tecnofyre projects across e-commerce, apps, SaaS, marketing and branding." };
+export const metadata: Metadata = { title: "Work", description: "Selected Tecnofyre projects across e-commerce, apps, SaaS, marketing and automation, and what changed after launch." };

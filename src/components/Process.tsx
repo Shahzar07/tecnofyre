@@ -37,10 +37,10 @@ export default function Process() {
       <div className="mx-auto grid w-full max-w-[1400px] gap-14 px-5 sm:px-10 lg:grid-cols-[1fr_1.3fr]">
         <div>
           <h2 className="h-display text-[clamp(36px,4.6vw,68px)]">
-            <SplitReveal text="How we turn ideas" />
-            <SplitReveal className="text-wine" text="into growth" delay={0.15} />
+            <SplitReveal text="From spark" />
+            <SplitReveal className="text-wine" text="to scale." delay={0.15} />
           </h2>
-          <p className="mt-6 max-w-[380px] text-[16px] leading-snug text-muted">A transparent, four-stage process with weekly demos — you always know what&apos;s shipping and why.</p>
+          <p className="mt-6 max-w-[380px] text-[16px] leading-snug text-muted">Four focused stages, a live demo every week and zero black boxes. You always know what&apos;s shipping and why.</p>
         </div>
         <div className="relative pl-8 sm:pl-10">
           <span className="absolute left-0 top-2 h-[calc(100%-16px)] w-px bg-ink/10" />

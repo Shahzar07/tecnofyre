@@ -6,7 +6,7 @@ import { ease } from "./ui";
 type W = { t: string; serif?: boolean };
 // Heavy soft display for the plain words, light wonky italic in a moving fire gradient for the accents.
 const LEFT: W[][] = [[{ t: "Ideas" }], [{ t: "on", serif: true }, { t: "fyre,", serif: true }]];
-const RIGHT: W[][] = [[{ t: "products", serif: true }], [{ t: "that" }, { t: "scale." }]];
+const RIGHT: W[][] = [[{ t: "growth", serif: true }], [{ t: "on" }, { t: "autopilot." }]];
 
 function Word({ w, i, on }: { w: W; i: number; on: boolean }) {
   return (
@@ -52,26 +52,26 @@ export default function HeroType({ on }: { on: boolean }) {
   const sub = "mt-5 max-w-[19rem] text-[15px] leading-snug text-ink/60 transition-[opacity,translate] duration-[900ms] ease-[cubic-bezier(.22,1,.36,1)]";
   return (
     <>
-      <h1 className="sr-only">Ideas on fyre, products that scale.</h1>
+      <h1 className="sr-only">Ideas on fyre, growth on autopilot.</h1>
 
       {/* desktop & tablet: words either side of the mark */}
       <motion.div aria-hidden style={{ x: lx, y: ly }} className="absolute left-[clamp(20px,4vw,64px)] top-[44%] hidden -translate-y-1/2 min-[701px]:block">
         <p className="m-0 text-[clamp(44px,5.4vw,92px)] leading-[0.95] text-ink"><Block lines={LEFT} start={0} on={on} /></p>
         <p className={`${sub} delay-700 ${on ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"}`}>
-          We design, build and grow websites, apps and software for brands that want more.
+          Websites, apps and AI that turn bold ideas into revenue, fast.
         </p>
       </motion.div>
       <motion.div aria-hidden style={{ x: rx, y: ry }} className="absolute right-[clamp(20px,4vw,64px)] top-[44%] hidden -translate-y-1/2 text-right min-[701px]:block">
         <p className="m-0 text-[clamp(44px,5.4vw,92px)] leading-[0.95] text-ink"><Block lines={RIGHT} start={3} on={on} /></p>
         <p className={`${sub} ml-auto font-mono text-[11px] uppercase tracking-[0.14em] delay-[900ms] ${on ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"}`}>
-          Web <span className="text-fire-solid">✦</span> Apps <span className="text-fire-solid">✦</span> Design <span className="text-fire-solid">✦</span> Growth <span className="text-fire-solid">✦</span> AI
+          Web <span className="text-fire-solid">✦</span> Apps <span className="text-fire-solid">✦</span> CRM <span className="text-fire-solid">✦</span> Automation <span className="text-fire-solid">✦</span> AI
         </p>
       </motion.div>
 
       {/* phones: one centred headline above the mark */}
       <p aria-hidden className="absolute inset-x-5 top-[84px] m-0 text-center text-[clamp(36px,10.5vw,46px)] leading-[0.98] text-ink min-[701px]:hidden">
         <span className="block"><Word w={{ t: "Ideas" }} i={0} on={on} /> <Word w={{ t: "on", serif: true }} i={1} on={on} /> <Word w={{ t: "fyre,", serif: true }} i={2} on={on} /></span>
-        <span className="block"><Word w={{ t: "products", serif: true }} i={3} on={on} /> <Word w={{ t: "that" }} i={4} on={on} /> <Word w={{ t: "scale." }} i={5} on={on} /></span>
+        <span className="block"><Word w={{ t: "growth", serif: true }} i={3} on={on} /> <Word w={{ t: "on" }} i={4} on={on} /> <Word w={{ t: "autopilot." }} i={5} on={on} /></span>
       </p>
     </>
   );

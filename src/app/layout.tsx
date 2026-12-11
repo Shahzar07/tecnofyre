@@ -13,9 +13,9 @@ const display = Fraunces({ variable: "--font-fraunces", subsets: ["latin"], styl
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://tecnofyre.com"),
-  title: { default: "Tecnofyre — Ideas on fyre, products that scale", template: "%s — Tecnofyre" },
+  title: { default: "Tecnofyre — Ideas on fyre, growth on autopilot", template: "%s — Tecnofyre" },
   description:
-    "Tecnofyre designs, builds and grows websites, mobile apps, software and digital marketing that turn visitors into customers.",
+    "Tecnofyre builds websites, apps, CRM and AI automation that turn bold ideas into revenue, and keep it growing.",
   icons: { icon: "/logo.svg" },
 };
 
