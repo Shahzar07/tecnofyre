@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
-import AboutStory from "@/components/AboutStory";
+import AboutStory, { AboutValues } from "@/components/AboutStory";
+import Team from "@/components/Team";
 import Marquee from "@/components/Marquee";
 import Process from "@/components/Process";
 import Contact from "@/components/Contact";
@@ -10,7 +11,9 @@ export default function AboutPage() {
     <main>
       <PageHero light="Small team." strong="Big fyre." intro="Designers, engineers and growth marketers working as one crew, from first sketch to scale." />
       <AboutStory />
+      <Team />
       <Marquee />
+      <AboutValues />
       <Process />
       <Contact />
     </main>

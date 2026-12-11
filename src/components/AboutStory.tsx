@@ -22,6 +22,14 @@ export default function AboutStory() {
         </p>
         <Rise><p className="mt-10 max-w-[40rem] text-[17px] leading-relaxed text-ink/70">{about.story[1]}</p></Rise>
       </section>
+    </>
+  );
+}
+
+/** About page: the four values, on a dark band. */
+export function AboutValues() {
+  return (
+    <>
       <section className="relative overflow-hidden py-20 text-white sm:py-28" style={{ background: "radial-gradient(70% 60% at 100% 0%,#5a1f3e 0%,transparent 60%),radial-gradient(50% 50% at 0% 100%,#2a1020 0%,transparent 70%),#0d090b" }}>
         <div className="mx-auto max-w-[1400px] px-5 sm:px-10">
           <h2 className="h-display text-[clamp(36px,4.6vw,68px)]"><span className="font-light">The rules</span> <span className="font-medium">we work by.</span></h2>

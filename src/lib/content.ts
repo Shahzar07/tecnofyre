@@ -139,3 +139,26 @@ export const faqs = [
   { q: "What happens after launch?", a: "We offer maintenance and growth plans covering updates, security, hosting, performance and marketing — or a clean handover to your team." },
   { q: "Can you work with our existing team or codebase?", a: "Absolutely. We regularly extend in-house teams, take over existing products and improve what's already there." },
 ];
+
+// About page: the team. Bios describe each role; photos live in /public/team (original colours, framed only).
+export type Member = { name: string; role: string; photo: string; bio: string };
+export const team: Member[] = [
+  { name: "Muhammad Hayan", role: "CEO", photo: "/team/muhammad-hayan.webp",
+    bio: "Sets the vision and keeps Tecnofyre aimed at one thing: measurable growth for every client. Hayan leads strategy, partnerships and culture, and makes sure every project ships with ambition and integrity." },
+  { name: "Hamid Raza", role: "COO", photo: "/team/hamid-raza.webp",
+    bio: "Turns big plans into smooth delivery. Hamid runs operations end to end, from resourcing and timelines to quality checks, so every project lands on time, on budget and without drama." },
+  { name: "Muhammad Shahzar Asim", role: "Director of Tech & BD", photo: "/team/muhammad-shahzar-asim.webp",
+    bio: "Where technology meets opportunity. Shahzar turns client ambitions into technical roadmaps, scopes solutions that pay for themselves and builds the partnerships that move Tecnofyre forward. Equally sharp in a pitch room and an architecture review." },
+  { name: "Hasan Siddiqui", role: "CTO", photo: "/team/hasan-siddiqui.webp",
+    bio: "Owns the technical vision and the standards behind it. Hasan architects secure, scalable systems, chooses the right stack for each product and keeps our code fast, clean and ready to grow." },
+  { name: "Anas Zaman Qureshi", role: "CFO", photo: "/team/anas-zaman-qureshi.webp",
+    bio: "Keeps Tecnofyre financially sharp. Anas leads finance, pricing and planning, so every proposal is transparent, every budget is respected and we can keep investing boldly in people and tools." },
+  { name: "Sheikh Rafay", role: "Director of Engineering", photo: "/team/sheikh-rafay.webp",
+    bio: "Leads the engineering teams that bring our products to life. Rafay runs sprints, code reviews and release pipelines, coaching developers to ship reliable, well-tested software week after week." },
+  { name: "Muaaz Bin Shamshad", role: "Business Development Manager", photo: "/team/muaaz-bin-shamshad.webp",
+    bio: "Your first hello at Tecnofyre. Muaaz listens first, uncovers what growth really means for your business and shapes the right mix of web, apps, marketing and automation to get you there." },
+  { name: "Muhammad Ahad", role: "Product Designer", photo: "/team/muhammad-ahad.webp",
+    bio: "Designs the experiences people remember. Ahad turns research and rough ideas into intuitive flows, polished interfaces and design systems that make products effortless to use and easy to build." },
+  { name: "Tehami", role: "Senior Developer", photo: "/team/tehami.webp",
+    bio: "Writes the code that makes it all work. Tehami builds fast, robust front ends and back ends, untangles the hardest technical problems and helps the team keep every codebase clean and maintainable." },
+];
