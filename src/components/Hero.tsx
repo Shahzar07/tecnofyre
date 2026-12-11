@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { hero } from "@/lib/content";
 import HeroType from "./HeroType";
+import LogoMarquee from "./LogoMarquee";
 import { PillCta } from "./ui";
 import { markIntroReady, useIntroReady } from "@/lib/intro";
 
@@ -323,7 +324,12 @@ export default function Hero() {
         <PillCta href="/contact">{hero.cta}</PillCta>
       </div>
 
-      <p className={`absolute bottom-[22px] left-1/2 m-0 -translate-x-1/2 whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.12em] text-ink transition-[opacity,translate] delay-500 duration-[900ms] ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none ${phase === "ready" ? "translate-y-0 opacity-45" : "translate-y-[10px] opacity-0"}`}>
+      {/* platforms bar: inside the first screen, under the button */}
+      <div className={`absolute inset-x-0 top-[min(calc(var(--cta-top,80%)+92px),calc(100%-74px))] z-[7] mx-auto max-w-[1400px] px-[clamp(20px,4vw,64px)] transition-[opacity,translate] delay-700 duration-[1000ms] ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none ${phase === "ready" ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0"}`}>
+        <LogoMarquee />
+      </div>
+
+      <p className={`absolute bottom-[18px] left-1/2 m-0 -translate-x-1/2 whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.12em] text-ink transition-[opacity,translate] delay-500 duration-[900ms] ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none ${phase === "ready" ? "translate-y-0 opacity-45" : "translate-y-[10px] opacity-0"}`}>
         Move the light
       </p>
     </section>

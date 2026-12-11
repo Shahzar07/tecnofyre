@@ -79,3 +79,9 @@ body {
 /* Fraunces dialled to its softest, most organic setting */
 .display-strong { font-family: var(--font-display); font-weight: 650; font-variation-settings: "SOFT" 100, "WONK" 0, "opsz" 144; letter-spacing: -0.045em; }
 .display-soft { font-family: var(--font-display); font-style: italic; font-weight: 340; font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144; letter-spacing: -0.03em; }
+
+/* hero logo bar */
+.marquee-track { animation: marquee 48s linear infinite; }
+.marquee-mask { -webkit-mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent); }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
