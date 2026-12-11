@@ -143,6 +143,8 @@ export const faqs = [
 // About page: the team. Bios describe each role; photos live in /public/team (original colours, framed only).
 export type Member = { name: string; role: string; photo: string; bio: string };
 export const team: Member[] = [
+  { name: "Anas Zaman Qureshi", role: "Chairman", photo: "/team/anas-zaman-qureshi.webp",
+    bio: "Chairs the board and guards Tecnofyre's long-term direction. Anas brings governance, financial discipline and steady counsel, helping leadership make bold bets wisely and build a company clients can trust for years." },
   { name: "Muhammad Hayan", role: "CEO", photo: "/team/muhammad-hayan.webp",
     bio: "Sets the vision and keeps Tecnofyre aimed at one thing: measurable growth for every client. Hayan leads strategy, partnerships and culture, and makes sure every project ships with ambition and integrity." },
   { name: "Hamid Raza", role: "COO", photo: "/team/hamid-raza.webp",
@@ -151,8 +153,6 @@ export const team: Member[] = [
     bio: "Where technology meets opportunity. Shahzar turns client ambitions into technical roadmaps, scopes solutions that pay for themselves and builds the partnerships that move Tecnofyre forward. Equally sharp in a pitch room and an architecture review." },
   { name: "Hasan Siddiqui", role: "CTO", photo: "/team/hasan-siddiqui.webp",
     bio: "Owns the technical vision and the standards behind it. Hasan architects secure, scalable systems, chooses the right stack for each product and keeps our code fast, clean and ready to grow." },
-  { name: "Anas Zaman Qureshi", role: "CFO", photo: "/team/anas-zaman-qureshi.webp",
-    bio: "Keeps Tecnofyre financially sharp. Anas leads finance, pricing and planning, so every proposal is transparent, every budget is respected and we can keep investing boldly in people and tools." },
   { name: "Sheikh Rafay", role: "Director of Engineering", photo: "/team/sheikh-rafay.webp",
     bio: "Leads the engineering teams that bring our products to life. Rafay runs sprints, code reviews and release pipelines, coaching developers to ship reliable, well-tested software week after week." },
   { name: "Muaaz Bin Shamshad", role: "Business Development Manager", photo: "/team/muaaz-bin-shamshad.webp",
