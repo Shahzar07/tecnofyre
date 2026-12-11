@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Fraunces, Geist_Mono, Outfit } from "next/font/google";
+import { Geist_Mono, Instrument_Serif, Outfit } from "next/font/google";
+import localFont from "next/font/local";
 import SmoothScroll from "@/components/SmoothScroll";
 import Cursor from "@/components/Cursor";
 import Navbar from "@/components/Navbar";
@@ -8,8 +9,10 @@ import "./globals.css";
 
 const outfit = Outfit({ variable: "--font-outfit", subsets: ["latin"], weight: ["300", "400", "500", "600"] });
 const mono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
-// Display face for the hero: soft, organic curves on clean modern lines (a free stand-in for Aalto Display).
-const display = Fraunces({ variable: "--font-fraunces", subsets: ["latin"], style: ["normal", "italic"], axes: ["SOFT", "WONK", "opsz"] });
+// Hero headlines: a neat, elegant editorial serif.
+const display = Instrument_Serif({ variable: "--font-instrument", subsets: ["latin"], weight: "400", style: ["normal", "italic"] });
+// Every other heading: Norwester (Jamie Wilson, SIL Open Font License 1.1, via @fontsource/norwester).
+const norwester = localFont({ variable: "--font-norwester", src: "../../node_modules/@fontsource/norwester/files/norwester-latin-400-normal.woff2", weight: "400", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://tecnofyre.com"),
@@ -21,7 +24,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${outfit.variable} ${mono.variable} ${display.variable} antialiased`}>
+    <html lang="en" className={`${outfit.variable} ${mono.variable} ${display.variable} ${norwester.variable} antialiased`}>
       <body>
         <SmoothScroll>
           <Navbar />

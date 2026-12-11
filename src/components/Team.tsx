@@ -26,7 +26,7 @@ function Card({ m, i, open, onToggle }: { m: Member; i: number; open: boolean; o
       <div aria-hidden={!open}
         className="absolute inset-0 flex flex-col justify-between bg-[linear-gradient(165deg,#f3c5d6_0%,#f8c3b8_55%,#ffb38a_100%)] p-5 text-ink transition-[clip-path] duration-700 ease-premium [clip-path:inset(100%_0_0_0)] group-hover:[clip-path:inset(0_0_0_0)] group-focus-visible:[clip-path:inset(0_0_0_0)] group-data-[open=true]:[clip-path:inset(0_0_0_0)]">
         <div>
-          <p className="text-[20px] font-semibold leading-tight tracking-[-0.02em]">{m.name}</p>
+          <p className="font-head text-[22px] leading-tight">{m.name}</p>
           <p className="mt-1 text-[12.5px] font-medium text-[#a3285e]">{m.role}</p>
         </div>
         <p className="text-[14px] leading-snug text-ink/80">{m.bio}</p>
@@ -70,8 +70,8 @@ export default function Team() {
 
       <div className="relative mx-auto max-w-[1400px] px-5 sm:px-10">
         <h2 id="team-title" className="mx-auto max-w-[16ch] text-center text-[clamp(42px,6vw,96px)] leading-[0.98]">
-          <SplitReveal className="display-strong" text="The minds" />
-          <SplitReveal wordClass="display-soft text-fire" text="behind the fyre." delay={0.15} />
+          <SplitReveal text="The minds" />
+          <SplitReveal wordClass="text-fire" text="behind the fyre." delay={0.15} />
         </h2>
         <motion.p className="mx-auto mt-6 max-w-[32rem] text-center text-[16px] leading-relaxed text-white/60 sm:text-[17px]"
           initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 1, ease, delay: 0.3 }}>

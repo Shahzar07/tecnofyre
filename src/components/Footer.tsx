@@ -23,7 +23,7 @@ export default function Footer() {
         ))}
       </div>
       <motion.p aria-hidden initial={{ y: "60%", opacity: 0 }} whileInView={{ y: "0%", opacity: 1 }} viewport={{ once: true }} transition={{ duration: 1.6, ease }}
-        className="mt-16 select-none bg-gradient-to-b from-wine/90 to-blush/20 bg-clip-text text-center text-[clamp(72px,19vw,300px)] font-medium leading-[0.8] tracking-[-0.06em] text-transparent">
+        className="mt-16 select-none bg-gradient-to-b from-wine/90 to-blush/20 bg-clip-text text-center text-[clamp(72px,19vw,300px)] font-head leading-[0.8] text-transparent">
         Tecnofyre
       </motion.p>
       <div className="mx-auto flex max-w-[1400px] flex-wrap justify-between gap-3 border-t border-ink/10 py-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] text-[12px] text-muted">

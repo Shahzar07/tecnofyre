@@ -14,7 +14,8 @@
   --color-muted: #77707a;
   --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
-  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-display: var(--font-instrument), Georgia, "Times New Roman", serif;
+  --font-head: var(--font-norwester), "Arial Narrow", Impact, sans-serif;
   --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -77,9 +78,14 @@ body {
 @keyframes fire-shift { to { background-position: -220% 0; } }
 @media (prefers-reduced-motion: reduce) { .text-fire { animation: none; } }
 
-/* Fraunces dialled to its softest, most organic setting */
-.display-strong { font-family: var(--font-display); font-weight: 650; font-variation-settings: "SOFT" 100, "WONK" 0, "opsz" 144; letter-spacing: -0.045em; }
-.display-soft { font-family: var(--font-display); font-style: italic; font-weight: 340; font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144; letter-spacing: -0.03em; }
+/* Hero headlines (home + every page top): neat, elegant serif; accents in italic */
+.display-strong { font-family: var(--font-display); font-weight: 400; font-style: normal; letter-spacing: -0.02em; }
+.display-soft { font-family: var(--font-display); font-weight: 400; font-style: italic; letter-spacing: -0.015em; }
+
+/* Every other heading on the site: Norwester (all caps by design) */
+:is(h2, h3), :is(h2, h3).h-display, .font-head {
+  font-family: var(--font-head); font-weight: 400; text-transform: uppercase; letter-spacing: .01em; line-height: .98;
+}
 
 /* hero logo bar */
 .marquee-track { animation: marquee 48s linear infinite; }
