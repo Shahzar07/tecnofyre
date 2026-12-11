@@ -53,12 +53,12 @@ export default function Navbar() {
           <div className="flex items-center gap-4">
             <span className="hidden text-[13px] text-muted sm:block">ENG</span>
             <Magnetic className="hidden sm:inline-block">
-              <Link href="/contact" className="rounded-full bg-blush px-8 py-3 text-[14px] font-medium text-ink transition-colors duration-500 hover:bg-wine hover:text-white">Let&apos;s talk</Link>
+              <Link href="/contact" className="rounded-full bg-blush px-8 py-3 text-[14px] font-medium text-ink transition-colors duration-500 hover:bg-flame">Let&apos;s talk</Link>
             </Magnetic>
-            <button onClick={() => setOpen((o) => !o)} aria-label="Menu" aria-expanded={open} className="grid h-11 w-11 place-items-center rounded-full bg-ink text-white lg:hidden">
+            <button onClick={() => setOpen((o) => !o)} aria-label="Menu" aria-expanded={open} className="grid h-11 w-11 place-items-center rounded-full bg-blush text-ink transition-colors duration-500 hover:bg-flame lg:hidden">
               <span className="relative block h-3 w-5">
-                <span className={`absolute left-0 h-px w-5 bg-white transition-all duration-500 ${open ? "top-1.5 rotate-45" : "top-0"}`} />
-                <span className={`absolute left-0 h-px w-5 bg-white transition-all duration-500 ${open ? "top-1.5 -rotate-45" : "top-3"}`} />
+                <span className={`absolute left-0 h-px w-5 bg-ink transition-all duration-500 ${open ? "top-1.5 rotate-45" : "top-0"}`} />
+                <span className={`absolute left-0 h-px w-5 bg-ink transition-all duration-500 ${open ? "top-1.5 -rotate-45" : "top-3"}`} />
               </span>
             </button>
           </div>
@@ -73,7 +73,7 @@ export default function Navbar() {
               </motion.div>
             ))}
             <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.55, ease, duration: 0.8 }}>
-              <Link href="/contact" onClick={() => setOpen(false)} className="mt-8 flex items-center justify-center rounded-full bg-blush py-4 text-[16px] font-medium text-ink">Let&apos;s talk</Link>
+              <Link href="/contact" onClick={() => setOpen(false)} className="mt-8 flex items-center justify-center rounded-full bg-blush py-4 text-[16px] font-medium text-ink transition-colors duration-500 hover:bg-flame">Let&apos;s talk</Link>
             </motion.div>
           </motion.div>
         )}

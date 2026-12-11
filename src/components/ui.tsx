@@ -55,17 +55,16 @@ export function Arrow({ className = "h-4 w-4", dir = "right" }: { className?: st
   );
 }
 
-/** Black pill + circular arrow, as in the reference hero CTA. */
-export function PillCta({ href, children, tone = "dark" }: { href: string; children: ReactNode; tone?: "dark" | "light" }) {
-  const dark = tone === "dark";
+/** Pill + circular arrow: blush at rest, an orange fill sweeps in on hover. */
+export function PillCta({ href, children }: { href: string; children: ReactNode }) {
   return (
     <Magnetic strength={0.25}>
       <Link href={href} className="group relative inline-flex items-center">
-        <span className={`relative overflow-hidden rounded-full py-4 pl-8 pr-14 text-[15px] font-medium ${dark ? "bg-ink text-white" : "bg-white text-ink"}`}>
-          <span className={`absolute inset-0 origin-left scale-x-0 rounded-full transition-transform duration-700 ease-premium group-hover:scale-x-100 ${dark ? "bg-wine" : "bg-blush"}`} />
+        <span className="relative overflow-hidden rounded-full bg-blush py-4 pl-8 pr-14 text-[15px] font-medium text-ink">
+          <span className="absolute inset-0 origin-left scale-x-0 rounded-full bg-flame transition-transform duration-700 ease-premium group-hover:scale-x-100" />
           <span className="relative">{children}</span>
         </span>
-        <span className={`-ml-10 grid h-[58px] w-[58px] place-items-center rounded-full border-4 border-paper transition-transform duration-500 ease-premium group-hover:rotate-[-45deg] ${dark ? "bg-ink text-white" : "bg-white text-ink"}`}>
+        <span className="-ml-10 grid h-[58px] w-[58px] place-items-center rounded-full border-4 border-paper bg-blush text-ink transition-[rotate,background-color] duration-500 ease-premium group-hover:rotate-[-45deg] group-hover:bg-flame">
           <Arrow />
         </span>
       </Link>

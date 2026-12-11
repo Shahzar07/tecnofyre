@@ -51,7 +51,7 @@ export default function Contact() {
             <input required type="email" name="email" placeholder="Email address" className={field} autoComplete="email" />
             <textarea name="msg" rows={3} placeholder="Tell us about your project" className={`${field} resize-none`} />
             <Magnetic strength={0.2}>
-              <button type="submit" className="group inline-flex items-center gap-3 rounded-full bg-blush py-4 pl-8 pr-4 text-[15px] font-medium text-ink transition-colors duration-500 hover:bg-white">
+              <button type="submit" className="group inline-flex items-center gap-3 rounded-full bg-blush py-4 pl-8 pr-4 text-[15px] font-medium text-ink transition-colors duration-500 hover:bg-flame">
                 Send brief <span className="grid h-9 w-9 place-items-center rounded-full bg-ink text-white transition-transform duration-500 group-hover:rotate-[-45deg]"><Arrow /></span>
               </button>
             </Magnetic>

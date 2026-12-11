@@ -45,7 +45,7 @@ export default function Services() {
         <div className="pointer-events-none absolute -bottom-24 -right-10 sm:-bottom-16 lg:pointer-events-auto lg:static lg:flex lg:flex-col lg:justify-between lg:gap-10">
           <Sculpture className="h-[190px] w-[190px] sm:h-[220px] sm:w-[220px] lg:h-[260px] lg:w-[260px] lg:-translate-x-6" petals={4} amp={0.6} seed={4.2} lines={22} dark spin={0.12} />
           <Magnetic className="hidden lg:inline-block">
-            <a href="#contact" className="group inline-flex items-center gap-3 rounded-full border border-white/25 px-6 py-3 text-[13px] transition-colors duration-500 hover:border-blush hover:bg-blush hover:text-ink">
+            <a href="#contact" className="group inline-flex items-center gap-3 rounded-full bg-blush px-6 py-3 text-[13px] font-medium text-ink transition-colors duration-500 hover:bg-flame">
               Start a project <Arrow dir="down" className="h-3.5 w-3.5 transition-transform duration-500 group-hover:translate-y-0.5" />
             </a>
           </Magnetic>
@@ -59,7 +59,7 @@ export default function Services() {
           <div className="mt-10 grid gap-3 [perspective:1200px] sm:mt-16 sm:grid-cols-2 sm:gap-4 xl:grid-cols-3">
             {services.map((s, i) => <Card key={s.title} s={s} i={i} />)}
           </div>
-          <a href="#contact" className="mt-8 inline-flex items-center gap-3 rounded-full border border-white/25 px-6 py-3.5 text-[14px] lg:hidden">Start a project <Arrow className="h-3.5 w-3.5" /></a>
+          <a href="#contact" className="mt-8 inline-flex items-center gap-3 rounded-full bg-blush px-6 py-3.5 text-[14px] font-medium text-ink transition-colors duration-500 hover:bg-flame lg:hidden">Start a project <Arrow className="h-3.5 w-3.5" /></a>
         </div>
       </div>
     </motion.section>
