@@ -86,7 +86,7 @@ export default function GradientField({ amount = 1, className = "" }: { amount?:
     const loc = gl.getAttribLocation(prog, "a"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     const u = (k: string) => gl.getUniformLocation(prog, k);
     const uRes = u("uRes"), uT = u("uT"), uMouse = u("uMouse"), uAmt = u("uAmt"), uBg = u("uBg");
-    gl.uniform3f(uBg, 244 / 255, 242 / 255, 243 / 255);
+    gl.uniform3f(uBg, 247 / 255, 243 / 255, 236 / 255);   // --color-paper
 
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let raf = 0, on = true, mx = 0, my = 0, tx = 0, ty = 0;

@@ -1,9 +1,9 @@
 "use client";
 import Image from "next/image";
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { hero } from "@/lib/content";
+import { PillCta } from "./ui";
 import { markIntroReady, useIntroReady } from "@/lib/intro";
 
 /*
@@ -15,7 +15,7 @@ import { markIntroReady, useIntroReady } from "@/lib/intro";
 
 const SRC = "/brand/mark.dots";
 const RING_DOTS = 96, RING_R = 92;
-const C = { night: 0x0d090b, orange: "#ff8a35", pink: "#f4489a", cream: "#fff0e2", glint: "#ff5fa8", ember: "#ff9a52" };
+const C = { paper: 0xf7f3ec, orange: "#ff7a1f", pink: "#ec2f86", deep: "#e2401b", glint: "#ff3d8f", ember: "#ff8a3d" };
 
 const DOT_VERT = /* glsl */ `
 uniform float uTime, uAssemble, uSize, uGlint, uShine, uRingRadius;
@@ -64,14 +64,17 @@ varying float vB, vA, vShine, vGlint, vY;
 void main(){
   vec2 q = gl_PointCoord - .5; float r = length(q);
   if (r > .5) discard;
-  float a = exp(-16. * r * r) * vA;
+  // pigment on cream: light makes a dot richer and more solid; shadow makes it paler and thinner
+  float k = clamp(vB, 0., 2.2);
   vec3 ink = mix(uOrange, uPink, smoothstep(.9, -1.1, vY));                   // orange top, pink bottom, like the logo
-  ink = mix(ink, uCream, vShine * .6);
-  ink = mix(ink, uGlintC, vGlint * .7);
-  gl_FragColor = vec4(ink * vB * a, 1.);
+  ink *= mix(.78, 1.04, smoothstep(.2, 1.6, k));
+  ink = mix(ink, uCream, vShine * .45);                                       // the sweep deepens to ember red
+  ink = mix(ink, uGlintC, vGlint * .8);
+  float a = exp(-16. * r * r) * vA * clamp(.26 + k * .62 + vShine * .35, 0., 1.);
+  gl_FragColor = vec4(ink, a);
 }`;
 const LIGHT_VERT = `uniform float uOn, uSize; void main(){ vec4 mv = modelViewMatrix * vec4(position,1.); gl_PointSize = uSize * uOn / -mv.z; gl_Position = projectionMatrix * mv; }`;
-const LIGHT_FRAG = `uniform float uOn; void main(){ float r = length(gl_PointCoord - .5) * 2.; float c = smoothstep(.14,.08,r) + exp(-4.*r)*.45 + exp(-12.*r)*.7; gl_FragColor = vec4(vec3(1.,.93,.86) * c * uOn, 1.); }`;
+const LIGHT_FRAG = `uniform float uOn; void main(){ float r = length(gl_PointCoord - .5) * 2.; float core = smoothstep(.12,.06,r); float halo = exp(-5.*r)*.22; vec3 c = mix(vec3(1.,.55,.2), vec3(.08,.05,.04), core); gl_FragColor = vec4(c, (core*.9 + halo) * uOn); }`;
 const DUST_VERT = /* glsl */ `
 uniform float uTime, uSize, uOn; attribute float aRand; varying float vB;
 void main(){
@@ -83,7 +86,7 @@ void main(){
   gl_PointSize = uSize * (.5 + aRand) / -mv.z;
   gl_Position = projectionMatrix * mv;
 }`;
-const DUST_FRAG = `uniform vec3 uInk; varying float vB; void main(){ vec2 q = gl_PointCoord - .5; float r = length(q); if (r > .5) discard; gl_FragColor = vec4(uInk * vB * exp(-16.*r*r), 1.); }`;
+const DUST_FRAG = `uniform vec3 uInk; varying float vB; void main(){ vec2 q = gl_PointCoord - .5; float r = length(q); if (r > .5) discard; gl_FragColor = vec4(uInk, vB * 1.4 * exp(-16.*r*r)); }`;
 
 const ring = Array.from({ length: RING_DOTS }, (_, i) => {
   const a = (i / RING_DOTS) * Math.PI * 2 - Math.PI / 2;
@@ -116,11 +119,13 @@ export default function Hero() {
 
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     renderer.setPixelRatio(dpr);
-    renderer.setClearColor(C.night);
+    renderer.setClearColor(C.paper);
     host.appendChild(renderer.domElement);
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
     const target = new THREE.Vector3(0, 0, 0);
+    const section = host.parentElement as HTMLElement;
+    const below = new THREE.Vector3();
     const tan15 = Math.tan((15 * Math.PI) / 180);
 
     const U = {
@@ -128,11 +133,11 @@ export default function Hero() {
       uGlint: { value: -9 }, uShine: { value: 99 }, uHead: { value: new THREE.Vector2() },
       uLight: { value: new THREE.Vector3(-1.4, 1.2, 1.6) }, uRingCenter: { value: new THREE.Vector3() }, uRingRadius: { value: 1 },
       uOrange: { value: new THREE.Color(C.orange) }, uPink: { value: new THREE.Color(C.pink) },
-      uCream: { value: new THREE.Color(C.cream) }, uGlintC: { value: new THREE.Color(C.glint) },
+      uCream: { value: new THREE.Color(C.deep) }, uGlintC: { value: new THREE.Color(C.glint) },
     };
     const lightU = { uOn: { value: reduce ? 1 : 0 }, uSize: { value: 240 * dpr } };
     const dustU = { uTime: { value: 0 }, uSize: { value: 22 * dpr }, uOn: { value: reduce ? 1 : 0 }, uInk: { value: new THREE.Color(C.ember) } };
-    const additive = { transparent: true, depthWrite: false, blending: THREE.AdditiveBlending } as const;
+    const additive = { transparent: true, depthWrite: false, blending: THREE.NormalBlending } as const;   // normal: pigment on a light page
 
     const lightGeo = new THREE.BufferGeometry(); lightGeo.setAttribute("position", new THREE.Float32BufferAttribute([0, 0, 0], 3));
     const light = new THREE.Points(lightGeo, new THREE.ShaderMaterial({ uniforms: lightU, vertexShader: LIGHT_VERT, fragmentShader: LIGHT_FRAG, ...additive }));
@@ -151,7 +156,11 @@ export default function Hero() {
       renderer.setSize(w, h, false);
       camera.aspect = w / h;
       const dist = Math.max(2.35 / tan15, 1.7 / (tan15 * camera.aspect));
-      camera.position.set(0, 0, dist); camera.lookAt(target); camera.updateProjectionMatrix();
+      target.set(0, w < h ? -0.12 : -0.3, 0);                                  // lift the mark to leave room for the button
+      camera.position.set(0, target.y, dist); camera.lookAt(target); camera.updateProjectionMatrix();
+      // place the call to action just under the mark, on any screen
+      below.set(0, -1.42, 0).project(camera);
+      section.style.setProperty("--cta-top", `${((1 - below.y) / 2) * h}px`);
       U.uRingRadius.value = RING_R * ((2 * dist * tan15) / h);
       U.uRingCenter.value.copy(target);
     };
@@ -278,7 +287,7 @@ export default function Hero() {
   const ready = phase !== "loading";
   const pct = Math.round(progress * 100);
   return (
-    <section id="top" data-phase={phase} data-cursor-hide className={`hero-dots relative isolate h-[100svh] min-h-[520px] touch-pan-y overflow-hidden bg-[#0d090b] text-[#fbe9dc] ${phase === "ready" ? "cursor-none" : "cursor-crosshair"}`}>
+    <section id="top" data-phase={phase} data-cursor-hide className={`hero-dots relative isolate h-[100svh] min-h-[560px] touch-pan-y overflow-hidden bg-paper text-ink ${phase === "ready" ? "cursor-none" : "cursor-crosshair"}`}>
       <div ref={stage} aria-hidden className="absolute inset-0 [&>canvas]:block [&>canvas]:h-full [&>canvas]:w-full" />
 
       {phase === "fallback" && (
@@ -295,7 +304,7 @@ export default function Hero() {
           {ring.map(([cx, cy], i) => {
             const on = i / RING_DOTS < progress;
             return <circle key={i} cx={cx} cy={cy} r={on ? 2.2 : 1.6} data-on={on || undefined}
-              className="transition-[fill,r] duration-[250ms]" fill={on ? (i / RING_DOTS < 0.5 ? C.orange : C.pink) : "rgba(251,233,220,.18)"} />;
+              className="transition-[fill,r] duration-[250ms]" fill={on ? (i / RING_DOTS < 0.5 ? C.orange : C.pink) : "rgba(13,11,12,.16)"} />;
           })}
         </svg>
         <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-[60%] font-mono text-[34px] tracking-[0.02em] tabular-nums">
@@ -306,21 +315,22 @@ export default function Hero() {
         </span>
       </div>
 
-      {/* words either side of the mark */}
-      <h1 className={`hero-in absolute left-[clamp(20px,4vw,64px)] top-1/2 m-0 max-w-[28vw] text-[clamp(17px,1.6vw,24px)] font-normal tracking-[-0.01em] max-[700px]:top-[84px] max-[700px]:max-w-[45vw] max-[700px]:text-[16px] ${ready ? "is-in" : ""}`}>
+      {/* big black words either side of the mark (stacked above it on phones) */}
+      <h1 className={`hero-in absolute left-[clamp(20px,4vw,64px)] top-[44%] m-0 max-w-[36vw] text-[clamp(30px,3.6vw,64px)] font-medium leading-[1.02] tracking-[-0.04em] text-ink max-[700px]:inset-x-5 max-[700px]:top-[92px] max-[700px]:max-w-none max-[700px]:text-center max-[700px]:text-[34px] ${ready ? "is-in" : ""}`}>
         {hero.headline.light}
       </h1>
-      <p className={`hero-in absolute right-[clamp(20px,4vw,64px)] top-1/2 m-0 max-w-[28vw] text-right text-[clamp(17px,1.6vw,24px)] tracking-[-0.01em] text-[#b48f86] [transition-delay:.12s] max-[700px]:top-[84px] max-[700px]:max-w-[45vw] max-[700px]:text-[16px] ${ready ? "is-in" : ""}`}>
+      <p className={`hero-in absolute right-[clamp(20px,4vw,64px)] top-[44%] m-0 max-w-[27vw] text-right text-[clamp(30px,3.6vw,64px)] font-light leading-[1.02] tracking-[-0.04em] text-ink [transition-delay:.12s] max-[700px]:inset-x-5 max-[700px]:top-[132px] max-[700px]:max-w-none max-[700px]:text-center max-[700px]:text-[34px] ${ready ? "is-in" : ""}`}>
         {hero.headline.strong}
       </p>
 
-      <p className={`absolute bottom-[22px] left-1/2 m-0 -translate-x-1/2 whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.12em] transition-[opacity,translate] delay-500 duration-[900ms] ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none max-[700px]:bottom-[64px] ${phase === "ready" ? "translate-y-0 opacity-45" : "translate-y-[10px] opacity-0"}`}>
+      {/* call to action right under the dotted mark */}
+      <div className={`absolute left-1/2 top-[var(--cta-top,80%)] z-[7] flex w-max -translate-x-1/2 flex-col items-center gap-3 whitespace-nowrap transition-[opacity,translate] delay-300 duration-[900ms] ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none ${phase === "ready" ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0"}`}>
+        <PillCta href="/contact">{hero.cta}</PillCta>
+      </div>
+
+      <p className={`absolute bottom-[22px] left-1/2 m-0 -translate-x-1/2 whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.12em] text-ink transition-[opacity,translate] delay-500 duration-[900ms] ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none ${phase === "ready" ? "translate-y-0 opacity-45" : "translate-y-[10px] opacity-0"}`}>
         Move the light
       </p>
-
-      <Link href="/contact" className={`hero-pill absolute bottom-5 left-5 z-[7] rounded-md bg-white px-3 py-2 font-mono text-[12px] tracking-[0.04em] text-[#111] no-underline shadow-[0_0_0_1px_#1111111a,0_10px_24px_-12px_#0006] max-[600px]:left-auto max-[600px]:right-3 max-[600px]:bottom-3 max-[600px]:px-[9px] max-[600px]:py-1.5 max-[600px]:text-[11px] ${ready ? "is-in" : ""}`}>
-        {hero.cta} →
-      </Link>
     </section>
   );
 }

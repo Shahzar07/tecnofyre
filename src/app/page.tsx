@@ -10,9 +10,7 @@ export default function Home() {
   return (
     <main>
       <Hero />
-      <div className="bg-[#0d090b]">
-        <Services />
-      </div>
+      <Services />
       <Marquee />
       <Cases />
       <Process />

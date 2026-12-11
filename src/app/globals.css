@@ -2,7 +2,7 @@
 
 /* Palette taken from the reference: paper white, ink black, wine magenta, blush pink. */
 @theme {
-  --color-paper: #f4f2f3;
+  --color-paper: #f7f3ec;
   --color-ink: #0d0b0c;
   --color-wine: #a3285e;
   --color-wine-2: #c0457a;
@@ -57,13 +57,10 @@ body {
 
 /* ---- dot hero ---- */
 .hero-dots::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 6; opacity: .05; filter: invert(1);
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 6; opacity: .06; mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.7 -0.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 .hero-in { opacity: 0; translate: 0 calc(10px - 50%); transition: opacity .9s, translate .9s cubic-bezier(.22,1,.36,1); }
 .hero-in.is-in { opacity: 1; translate: 0 -50%; }
 @media (max-width: 700px) { .hero-in { translate: 0 10px; } .hero-in.is-in { translate: 0 0; } }
-.hero-pill { opacity: 0; }
-.hero-pill.is-in { animation: pill-in .6s cubic-bezier(.22,1,.36,1) 2.6s both; }
-@keyframes pill-in { 0% { opacity: 0; transform: translateY(8px); } 100% { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .hero-in { transition: none; } .hero-pill.is-in { animation: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .hero-in { transition: none; } }
