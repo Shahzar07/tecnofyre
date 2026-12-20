@@ -40,11 +40,14 @@ function CaseCard({ c, i, active, onEnter }: { c: Case; i: number; active: boole
         <p className="text-[12.5px] text-muted">niche: {c.niche}</p>
         <motion.div animate={{ opacity: active ? 1 : 0, y: active ? 0 : 20 }} transition={{ duration: 0.6, ease, delay: active ? 0.2 : 0 }} className="mt-auto">
           <p className="mb-2 text-[12px] text-muted">Results after launch:</p>
-          <ul className="space-y-1.5 text-[14px]">
-            {c.results.map((r) => (
-              <li key={r} className="flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-wine" /><span className="font-medium">{r}</span></li>
-            ))}
-          </ul>
+          <div className="grid grid-cols-2 gap-3">
+          {c.results.map((r) => (
+          <div key={r.label}>
+          <p className="text-[28px] font-semibold leading-none tracking-tight text-wine">{r.value}</p>
+          <p className="mt-1 text-[12px] leading-tight text-muted">{r.label}</p>
+      </div>
+  ))}
+</div>
         </motion.div>
       </div>
     </motion.article>

@@ -35,14 +35,49 @@ export const services: Service[] = [
   { title: "AI & Automation", icon: "spark", tag: "New", body: "AI agents, chatbots and CRM workflows on GoHighLevel, HubSpot and Zapier that do the busywork while your team sells." },
 ];
 
-export type Case = { no: string; title: string; niche: string; results: string[]; hue: number };
+export type Case = {
+  no: string;
+  title: string;
+  niche: string;
+  hue: number;
+  results: { value: string; label: string }[];
+  image?: string;
+  concept?: boolean;
+  client?: string;
+  summary?: string;
+  timeframe?: string;
+  problem?: string;
+  plan?: string[];
+};
+
 export const cases: Case[] = [
-  { no: "#1", title: "E-commerce Platform", niche: "fashion retail", results: ["+62% online revenue", "1.2s average load time"], hue: 330 },
-  { no: "#2", title: "Fitness Mobile App", niche: "health startup", results: ["50k+ downloads", "4.8★ store rating"], hue: 345 },
-  { no: "#3", title: "SaaS Dashboard", niche: "B2B logistics", results: ["−40% manual work", "3× faster reporting"], hue: 320 },
-  { no: "#4", title: "SEO + Google Ads", niche: "real estate", results: ["3× qualified leads", "−35% cost per lead"], hue: 338 },
-  { no: "#5", title: "Brand & Website", niche: "healthcare clinic", results: ["+85% online bookings", "Top-3 local rankings"], hue: 312 },
+  { no: "#1", title: "E-commerce Platform", niche: "fashion retail", hue: 330, concept: true,
+    summary: "Concept: a fast online store with simple checkout and product pages built to convert.",
+    problem: "Fashion stores lose buyers to slow pages and long checkouts.",
+    plan: ["Fast product and category pages", "One-page checkout", "Mobile-first design", "Analytics to track conversion"],
+    results: [{ value: "+30%", label: "online revenue" }, { value: "<2s", label: "load time" }] },
+  { no: "#2", title: "Fitness Mobile App", niche: "health startup", hue: 345, concept: true,
+    summary: "Concept: a workout app with training plans, streaks and reminders that bring users back daily.",
+    problem: "Most fitness apps are deleted within a week because users lose motivation.",
+    plan: ["Personalised training plans", "Streaks and progress tracking", "Smart reminders", "iOS and Android from one codebase"],
+    results: [{ value: "10k", label: "downloads in year one" }, { value: "4.5+", label: "store rating" }] },
+  { no: "#3", title: "SaaS Dashboard", niche: "B2B logistics", hue: 320, concept: true,
+    summary: "Concept: one dashboard that replaces manual spreadsheets with live shipment reports.",
+    problem: "Logistics teams waste hours moving shipment data between spreadsheets.",
+    plan: ["Live shipment dashboard", "Automated daily reports", "Role-based access", "Integrations with existing tools"],
+    results: [{ value: "−30%", label: "manual work" }, { value: "2×", label: "faster reporting" }] },
+  { no: "#4", title: "SEO + Google Ads", niche: "real estate", hue: 338, concept: true,
+    summary: "Concept: a local SEO and ads plan that brings in qualified property leads at a lower cost.",
+    problem: "Real estate leads are expensive and most clicks never turn into enquiries.",
+    plan: ["Local SEO and Google Business setup", "Ads built around buyer intent", "Landing pages for each campaign", "Monthly lead and cost reporting"],
+    results: [{ value: "2×", label: "qualified leads" }, { value: "−20%", label: "cost per lead" }] },
+  { no: "#5", title: "Brand & Website", niche: "healthcare clinic", hue: 312, concept: true,
+    summary: "Concept: a clean clinic website with online booking and local search visibility.",
+    problem: "Clinics lose patients because they are hard to find and hard to book.",
+    plan: ["Clear brand and website", "Online appointment booking", "Local search optimisation", "Fast, accessible pages"],
+    results: [{ value: "+40%", label: "online bookings" }, { value: "Top 5", label: "local rankings" }] },
 ];
+
 
 export const process = [
   { step: "Discover", body: "We dig into your numbers, customers and competitors to find the shortest route to revenue." },
@@ -151,7 +186,7 @@ export const team: Member[] = [
     bio: "Where technology meets opportunity. Shahzar turns client ambitions into technical roadmaps, scopes solutions that pay for themselves and builds the partnerships that move Tecnofyre forward. Equally sharp in a pitch room and an architecture review." },
   { name: "Hasan Siddiqui", role: "CTO", photo: "/team/hasan-siddiqui.webp",
     bio: "Owns the technical vision and the standards behind it. Hasan architects secure, scalable systems, chooses the right stack for each product and keeps our code fast, clean and ready to grow." },
-  { name: "Anas Zaman Qureshi", role: "CFO", photo: "/team/anas-zaman-qureshi.webp",
+  { name: "Annas Zaman Qureshi", role: "CFO", photo: "/team/anas-zaman-qureshi.webp",
     bio: "Keeps Tecnofyre financially sharp. Anas leads finance, pricing and planning, so every proposal is transparent, every budget is respected and we can keep investing boldly in people and tools." },
   { name: "Sheikh Rafay", role: "Director of Engineering", photo: "/team/sheikh-rafay.webp",
     bio: "Leads the engineering teams that bring our products to life. Rafay runs sprints, code reviews and release pipelines, coaching developers to ship reliable, well-tested software week after week." },

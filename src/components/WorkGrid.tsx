@@ -23,7 +23,7 @@ export default function WorkGrid() {
                 <p className="mt-1 text-[14px] text-muted">niche: {c.niche}</p>
               </div>
               <ul className="flex flex-wrap gap-2">
-                {c.results.map((r) => <li key={r} className="rounded-full bg-blush-2 px-3.5 py-2 text-[13.5px] font-medium text-wine">{r}</li>)}
+                {c.results.map((r) => <li key={r.label} className="rounded-full bg-blush-2 px-3.5 py-2 text-[13.5px] font-medium text-wine"><span className="font-semibold">{r.value}</span> {r.label}</li>)}
               </ul>
             </div>
           </motion.article>
