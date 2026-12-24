@@ -53,46 +53,128 @@ export type Case = {
   hue: number;
   image?: string;
   concept?: boolean;
-  client?: string;     
-  summary?: string;     
+  client?: string;
+  summary?: string;
   timeframe?: string;
   problem?: string;
   plan?: string[];
+  serviceSlug: string; // new: must match a service's slug, e.g. 'ai-automation'
 };
 
+export function caseLabel(c: Case) {
+  if (c.concept) return 'Concept project';
+  if (c.client) return 'Client project';
+  return 'Our own product';
+}
+
 export const cases: Case[] = [
-  { no: "#1", title: "E-commerce Platform", niche: "fashion retail", hue: 330, concept: true,
-    summary: "Concept: a fast online store with simple checkout and product pages built to convert.",
-    problem: "Fashion stores lose buyers to slow pages and long checkouts.",
-    plan: ["Fast product and category pages", "One-page checkout", "Mobile-first design", "Analytics to track conversion"],
-    results: [{ value: "+30%", label: "online revenue" }, { value: "<2s", label: "load time" }] },
-  
-    { no: "#2", title: "Fitness Mobile App", niche: "health startup", hue: 345, concept: true,
-    summary: "Concept: a workout app with training plans, streaks and reminders that bring users back daily.",
-    problem: "Most fitness apps are deleted within a week because users lose motivation.",
-    plan: ["Personalised training plans", "Streaks and progress tracking", "Smart reminders", "iOS and Android from one codebase"],
-    results: [{ value: "10k", label: "downloads in year one" }, { value: "4.5+", label: "store rating" }] },
+{
+  no: "#1",
+  title: "E-commerce Platform",
+  niche: "fashion retail",
+  hue: 330,
+  concept: true,
+  serviceSlug: "web-development",
+  summary: "Concept: a fast online store with simple checkout and product pages built to convert.",
+  problem: "Fashion stores lose buyers to slow pages and long checkouts.",
+  plan: [
+    "Fast product and category pages",
+    "One-page checkout",
+    "Mobile-first design",
+    "Analytics to track conversion",
+  ],
+  results: [
+    { value: "+30%", label: "online revenue" },
+    { value: "<2s", label: "load time" },
+  ],
+},
 
-  { no: "#3", title: "SaaS Dashboard", niche: "B2B logistics", hue: 320, concept: true,
-    summary: "Concept: one dashboard that replaces manual spreadsheets with live shipment reports.",
-    problem: "Logistics teams waste hours moving shipment data between spreadsheets.",
-    plan: ["Live shipment dashboard", "Automated daily reports", "Role-based access", "Integrations with existing tools"],
-    results: [{ value: "−30%", label: "manual work" }, { value: "2×", label: "faster reporting" }] },
+   {
+  no: "#2",
+  title: "Fitness Mobile App",
+  niche: "health startup",
+  hue: 345,
+  concept: true,
+  serviceSlug: "mobile-apps",
+  summary: "Concept: a workout app with training plans, streaks and reminders that bring users back daily.",
+  problem: "Most fitness apps are deleted within a week because users lose motivation.",
+  plan: [
+    "Personalised training plans",
+    "Streaks and progress tracking",
+    "Smart reminders",
+    "iOS and Android from one codebase",
+  ],
+  results: [
+    { value: "10k", label: "downloads in year one" },
+    { value: "4.5+", label: "store rating" },
+  ],
+},
 
-  { no: "#4", title: "SEO + Google Ads", niche: "real estate", hue: 338, concept: true,
-    summary: "Concept: a local SEO and ads plan that brings in qualified property leads at a lower cost.",
-    problem: "Real estate leads are expensive and most clicks never turn into enquiries.",
-    plan: ["Local SEO and Google Business setup", "Ads built around buyer intent", "Landing pages for each campaign", "Monthly lead and cost reporting"],
-    results: [{ value: "2×", label: "qualified leads" }, { value: "−20%", label: "cost per lead" }] },
+ {
+  no: "#3",
+  title: "SaaS Dashboard",
+  niche: "B2B logistics",
+  hue: 320,
+  concept: true,
+  serviceSlug: "web-development",
+  summary: "Concept: one dashboard that replaces manual spreadsheets with live shipment reports.",
+  problem: "Logistics teams waste hours moving shipment data between spreadsheets.",
+  plan: [
+    "Live shipment dashboard",
+    "Automated daily reports",
+    "Role-based access",
+    "Integrations with existing tools",
+  ],
+  results: [
+    { value: "−30%", label: "manual work" },
+    { value: "2×", label: "faster reporting" },
+  ],
+},
 
-  { no: "#5", title: "Brand & Website", niche: "healthcare clinic", hue: 312, concept: true,
-    summary: "Concept: a clean clinic website with online booking and local search visibility.",
-    problem: "Clinics lose patients because they are hard to find and hard to book.",
-    plan: ["Clear brand and website", "Online appointment booking", "Local search optimisation", "Fast, accessible pages"],
-    results: [{ value: "+40%", label: "online bookings" }, { value: "Top 5", label: "local rankings" }] },
+  {
+  no: "#4",
+  title: "SEO + Google Ads",
+  niche: "real estate",
+  hue: 338,
+  concept: true,
+  serviceSlug: "digital-marketing-seo",
+  summary: "Concept: a local SEO and ads plan that brings in qualified property leads at a lower cost.",
+  problem: "Real estate leads are expensive and most clicks never turn into enquiries.",
+  plan: [
+    "Local SEO and Google Business setup",
+    "Ads built around buyer intent",
+    "Landing pages for each campaign",
+    "Monthly lead and cost reporting",
+  ],
+  results: [
+    { value: "2×", label: "qualified leads" },
+    { value: "−20%", label: "cost per lead" },
+  ],
+},
+
+{
+  no: "#5",
+  title: "Brand & Website",
+  niche: "healthcare clinic",
+  hue: 312,
+  concept: true,
+  serviceSlug: "ui-ux-design",
+  summary: "Concept: a clean clinic website with online booking and local search visibility.",
+  problem: "Clinics lose patients because they are hard to find and hard to book.",
+  plan: [
+    "Clear brand and website",
+    "Online appointment booking",
+    "Local search optimisation",
+    "Fast, accessible pages",
+  ],
+  results: [
+    { value: "+40%", label: "online bookings" },
+    { value: "Top 5", label: "local rankings" },
+  ],
+},
 ];
 
-export const process = [
+export const processSteps = [
   { step: "Discover", time: "1 week", deliverable: "Audit and roadmap", body: "We dig into your numbers, customers and competitors to find the shortest route to revenue." },
   { step: "Design", time: "1-2 weeks", deliverable: "Clickable prototype", body: "You click through the real thing before a single line of code is written. No surprises later." },
   { step: "Build", time: "3-8 weeks", deliverable: "Weekly live demos and tested code", body: "Tight weekly sprints, live demos and clean, tested code. You watch it come to life." },
@@ -148,9 +230,7 @@ export const contact: {
   linkedin: "",
   instagram: "",
   facebook: "",
-};
-
-export const slug = (t: string) => t.toLowerCase().replace(/&/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+}
 
 // Services page: what each engagement includes.
 export const serviceDetails: Record<string, { intro: string; deliverables: string[]; stack: string[] }> = {
@@ -197,6 +277,33 @@ export const about = {
     { title: "No black boxes", body: "Weekly demos, shared boards and honest estimates. You always know where things stand." },
     { title: "In it for the long game", body: "We stay after launch, improving, maintaining and growing what we built together." },
   ],
+};
+
+export const serviceSeo: Record<string, { title: string; description: string }> = {
+  'web-development': {
+    title: 'Web Development Services',
+    description: 'Fast, search-friendly websites and web apps built on Next.js, Shopify and WordPress. Free consultation and fixed-price proposals.',
+  },
+  'mobile-apps': {
+    title: 'Mobile App Development',
+    description: 'iOS and Android apps from first MVP to store launch, with weekly live demos and honest estimates.',
+  },
+  'ui-ux-design': {
+    title: 'UI/UX Design Services',
+    description: 'Clear, easy-to-use interfaces and design systems for web and mobile products, with clickable prototypes before any code.',
+  },
+  'digital-marketing-seo': {
+    title: 'SEO & Digital Marketing Services',
+    description: 'SEO, Google and Meta ads and content that bring in buyers, with reporting tied to leads and sales. Start with a free call.',
+  },
+  'cloud-devops': {
+    title: 'Cloud & DevOps Services',
+    description: 'Reliable hosting, automatic deploys and round-the-clock monitoring so your product stays fast and online.',
+  },
+  'ai-automation': {
+    title: 'AI Automation & CRM Services',
+    description: 'AI agents, chatbots and CRM automations on GoHighLevel, HubSpot and Zapier that follow up every lead. Book a free strategy call.',
+  },
 };
 
 export const faqs = [
