@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
 import WorkGrid from "@/components/WorkGrid";
-import Testimonials from "@/components/Testimonials";
+// import Testimonials from "@/components/Testimonials";
 import Contact from "@/components/Contact";
 
 export default function WorkPage() {
@@ -9,7 +9,7 @@ export default function WorkPage() {
     <main>
       <PageHero light="Work that" strong="pays for itself." intro="Real products for real businesses: what we built, and what changed after launch." />
       <WorkGrid />
-      <Testimonials />
+      {/* <Testimonials /> */}
       <Contact />
     </main>
   );

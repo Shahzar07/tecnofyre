@@ -3,7 +3,7 @@ import Services from "@/components/Services";
 import Marquee from "@/components/Marquee";
 import Cases from "@/components/Cases";
 import Process from "@/components/Process";
-import Testimonials from "@/components/Testimonials";
+// import Testimonials from "@/components/Testimonials";
 import Contact from "@/components/Contact";
 
 export default function Home() {
@@ -14,7 +14,7 @@ export default function Home() {
       <Marquee />
       <Cases />
       <Process />
-      <Testimonials />
+      {/* <Testimonials /> */}
       <Contact />
     </main>
   );
